@@ -1,0 +1,23 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_amazon_marketplace_user,amazon.marketplace user,model_amazon_marketplace,res_groups_group_user,1,0,0,0
+access_amazon_marketplace_manager,amazon.marketplace manager,model_amazon_marketplace,res_groups_group_manager,1,1,1,1
+access_amazon_account_user,amazon.account user,model_amazon_account,res_groups_group_user,1,0,0,0
+access_amazon_account_manager,amazon.account manager,model_amazon_account,res_groups_group_manager,1,1,1,1
+access_amazon_account_marketplace_user,amazon.account.marketplace user,model_amazon_account_marketplace,res_groups_group_user,1,0,0,0
+access_amazon_account_marketplace_manager,amazon.account.marketplace manager,model_amazon_account_marketplace,res_groups_group_manager,1,1,1,1
+access_amazon_sync_run_user,amazon.sync.run user,model_amazon_sync_run,res_groups_group_user,1,0,0,0
+access_amazon_sync_run_manager,amazon.sync.run manager,model_amazon_sync_run,res_groups_group_manager,1,1,1,1
+access_amazon_sync_log_user,amazon.sync.log user,model_amazon_sync_log,res_groups_group_user,1,0,0,0
+access_amazon_sync_log_manager,amazon.sync.log manager,model_amazon_sync_log,res_groups_group_manager,1,1,1,1
+access_amazon_payload_user,amazon.payload user,model_amazon_payload,res_groups_group_user,1,0,0,0
+access_amazon_payload_manager,amazon.payload manager,model_amazon_payload,res_groups_group_manager,1,1,1,1
+access_amazon_listing_user,amazon.listing user,model_amazon_listing,res_groups_group_user,1,1,1,0
+access_amazon_listing_manager,amazon.listing manager,model_amazon_listing,res_groups_group_manager,1,1,1,1
+access_amazon_report_request_user,amazon.report.request user,model_amazon_report_request,res_groups_group_user,1,0,0,0
+access_amazon_report_request_manager,amazon.report.request manager,model_amazon_report_request,res_groups_group_manager,1,1,1,1
+access_amazon_settlement_user,amazon.settlement user,model_amazon_settlement,res_groups_group_user,1,0,0,0
+access_amazon_settlement_manager,amazon.settlement manager,model_amazon_settlement,res_groups_group_manager,1,1,1,1
+access_amazon_settlement_line_user,amazon.settlement.line user,model_amazon_settlement_line,res_groups_group_user,1,0,0,0
+access_amazon_settlement_line_manager,amazon.settlement.line manager,model_amazon_settlement_line,res_groups_group_manager,1,1,1,1
+access_amazon_settlement_concept_user,amazon.settlement.concept user,model_amazon_settlement_concept,res_groups_group_user,1,0,0,0
+access_amazon_settlement_concept_manager,amazon.settlement.concept manager,model_amazon_settlement_concept,res_groups_group_manager,1,1,1,1

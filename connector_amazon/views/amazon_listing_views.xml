@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Dixmit
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="amazon_listing_view_list" model="ir.ui.view">
+        <field name="name">amazon.listing.list</field>
+        <field name="model">amazon.listing</field>
+        <field name="arch" type="xml">
+            <list decoration-warning="state == 'unmapped'" editable="bottom">
+                <header>
+                    <button name="action_auto_map" type="object" string="Auto-map" />
+                    <button
+                        name="action_create_products"
+                        type="object"
+                        string="Create Products"
+                        groups="connector_amazon.res_groups_group_manager"
+                    />
+                </header>
+                <field name="account_id" readonly="1" />
+                <field name="marketplace_id" readonly="1" />
+                <field name="seller_sku" readonly="1" />
+                <field name="asin" readonly="1" />
+                <field name="ean" />
+                <field name="name" readonly="1" optional="hide" />
+                <field name="price" readonly="1" />
+                <field name="product_id" />
+                <field name="push_price" optional="show" />
+                <field name="state" widget="badge" />
+            </list>
+        </field>
+    </record>
+    <record id="amazon_listing_view_form" model="ir.ui.view">
+        <field name="name">amazon.listing.form</field>
+        <field name="model">amazon.listing</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="account_id" />
+                            <field name="marketplace_id" />
+                            <field name="seller_sku" />
+                            <field name="asin" />
+                            <field name="ean" />
+                            <field name="name" />
+                        </group>
+                        <group>
+                            <field name="product_id" />
+                            <field name="price" />
+                            <field name="currency_id" invisible="1" />
+                            <field name="quantity" />
+                            <field name="fulfillment_channel" />
+                            <field name="status" />
+                            <field name="product_type" />
+                            <field name="push_price" />
+                            <field name="last_sync" />
+                            <field name="active" />
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="amazon_listing_view_search" model="ir.ui.view">
+        <field name="name">amazon.listing.search</field>
+        <field name="model">amazon.listing</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="seller_sku" />
+                <field name="asin" />
+                <field name="ean" />
+                <field name="name" />
+                <field name="product_id" />
+                <filter
+                    name="unmapped"
+                    string="Unmapped"
+                    domain="[('state', '=', 'unmapped')]"
+                />
+                <filter
+                    name="archived"
+                    string="Archived"
+                    domain="[('active', '=', False)]"
+                />
+                <group>
+                    <filter
+                        name="group_account"
+                        string="Account"
+                        context="{'group_by': 'account_id'}"
+                    />
+                    <filter
+                        name="group_marketplace"
+                        string="Marketplace"
+                        context="{'group_by': 'marketplace_id'}"
+                    />
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="amazon_listing_action" model="ir.actions.act_window">
+        <field name="name">Listings</field>
+        <field name="res_model">amazon.listing</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Dixmit
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo noupdate="1">
+    <record id="amazon_marketplace_es" model="amazon.marketplace">
+        <field name="name">Spain</field>
+        <field name="code">ES</field>
+        <field name="amazon_id">A1RKKUPIHCS9HS</field>
+        <field name="region">eu</field>
+        <field name="country_id" ref="base.es" />
+        <field name="currency_id" ref="base.EUR" />
+    </record>
+    <record id="amazon_marketplace_fr" model="amazon.marketplace">
+        <field name="name">France</field>
+        <field name="code">FR</field>
+        <field name="amazon_id">A13V1IB3VIYZZH</field>
+        <field name="region">eu</field>
+        <field name="country_id" ref="base.fr" />
+        <field name="currency_id" ref="base.EUR" />
+    </record>
+    <record id="amazon_marketplace_de" model="amazon.marketplace">
+        <field name="name">Germany</field>
+        <field name="code">DE</field>
+        <field name="amazon_id">A1PA6795UKMFR9</field>
+        <field name="region">eu</field>
+        <field name="country_id" ref="base.de" />
+        <field name="currency_id" ref="base.EUR" />
+    </record>
+    <record id="amazon_marketplace_it" model="amazon.marketplace">
+        <field name="name">Italy</field>
+        <field name="code">IT</field>
+        <field name="amazon_id">APJ6JRA9NG5V4</field>
+        <field name="region">eu</field>
+        <field name="country_id" ref="base.it" />
+        <field name="currency_id" ref="base.EUR" />
+    </record>
+    <record id="amazon_marketplace_uk" model="amazon.marketplace">
+        <field name="name">United Kingdom</field>
+        <field name="code">UK</field>
+        <field name="amazon_id">A1F83G8C2ARO7P</field>
+        <field name="region">eu</field>
+        <field name="country_id" ref="base.uk" />
+        <field name="currency_id" ref="base.GBP" />
+    </record>
+    <record id="amazon_marketplace_nl" model="amazon.marketplace">
+        <field name="name">Netherlands</field>
+        <field name="code">NL</field>
+        <field name="amazon_id">A1805IZSGTT6HS</field>
+        <field name="region">eu</field>
+        <field name="country_id" ref="base.nl" />
+        <field name="currency_id" ref="base.EUR" />
+    </record>
+    <record id="amazon_marketplace_se" model="amazon.marketplace">
+        <field name="name">Sweden</field>
+        <field name="code">SE</field>
+        <field name="amazon_id">A2NODRKZP88ZB9</field>
+        <field name="region">eu</field>
+        <field name="country_id" ref="base.se" />
+        <field name="currency_id" ref="base.SEK" />
+    </record>
+    <record id="amazon_marketplace_pl" model="amazon.marketplace">
+        <field name="name">Poland</field>
+        <field name="code">PL</field>
+        <field name="amazon_id">A1C3SOZRARQ6R3</field>
+        <field name="region">eu</field>
+        <field name="country_id" ref="base.pl" />
+        <field name="currency_id" ref="base.PLN" />
+    </record>
+    <record id="amazon_marketplace_be" model="amazon.marketplace">
+        <field name="name">Belgium</field>
+        <field name="code">BE</field>
+        <field name="amazon_id">AMEN7PMS3EDWL</field>
+        <field name="region">eu</field>
+        <field name="country_id" ref="base.be" />
+        <field name="currency_id" ref="base.EUR" />
+    </record>
+    <record id="amazon_marketplace_ie" model="amazon.marketplace">
+        <field name="name">Ireland</field>
+        <field name="code">IE</field>
+        <field name="amazon_id">A28R8C7NBKEWEA</field>
+        <field name="region">eu</field>
+        <field name="country_id" ref="base.ie" />
+        <field name="currency_id" ref="base.EUR" />
+    </record>
+    <record id="amazon_marketplace_tr" model="amazon.marketplace">
+        <field name="name">Turkey</field>
+        <field name="code">TR</field>
+        <field name="amazon_id">A33AVAJ2PDY3EV</field>
+        <field name="region">eu</field>
+        <field name="country_id" ref="base.tr" />
+        <field name="currency_id" ref="base.TRY" />
+    </record>
+    <record id="amazon_marketplace_ae" model="amazon.marketplace">
+        <field name="name">United Arab Emirates</field>
+        <field name="code">AE</field>
+        <field name="amazon_id">A2VIGQ35RCS4UG</field>
+        <field name="region">eu</field>
+        <field name="country_id" ref="base.ae" />
+        <field name="currency_id" ref="base.AED" />
+    </record>
+    <record id="amazon_marketplace_sa" model="amazon.marketplace">
+        <field name="name">Saudi Arabia</field>
+        <field name="code">SA</field>
+        <field name="amazon_id">A17E79C6D8DWNP</field>
+        <field name="region">eu</field>
+        <field name="country_id" ref="base.sa" />
+        <field name="currency_id" ref="base.SAR" />
+    </record>
+    <record id="amazon_marketplace_eg" model="amazon.marketplace">
+        <field name="name">Egypt</field>
+        <field name="code">EG</field>
+        <field name="amazon_id">ARBP9OOSHTCHU</field>
+        <field name="region">eu</field>
+        <field name="country_id" ref="base.eg" />
+        <field name="currency_id" ref="base.EGP" />
+    </record>
+    <record id="amazon_marketplace_za" model="amazon.marketplace">
+        <field name="name">South Africa</field>
+        <field name="code">ZA</field>
+        <field name="amazon_id">AE08WJ6YKNBMC</field>
+        <field name="region">eu</field>
+        <field name="country_id" ref="base.za" />
+        <field name="currency_id" ref="base.ZAR" />
+    </record>
+    <record id="amazon_marketplace_in" model="amazon.marketplace">
+        <field name="name">India</field>
+        <field name="code">IN</field>
+        <field name="amazon_id">A21TJRUUN4KGV</field>
+        <field name="region">eu</field>
+        <field name="country_id" ref="base.in" />
+        <field name="currency_id" ref="base.INR" />
+    </record>
+    <record id="amazon_marketplace_us" model="amazon.marketplace">
+        <field name="name">United States</field>
+        <field name="code">US</field>
+        <field name="amazon_id">ATVPDKIKX0DER</field>
+        <field name="region">na</field>
+        <field name="country_id" ref="base.us" />
+        <field name="currency_id" ref="base.USD" />
+        <field name="tax_included" eval="False" />
+    </record>
+    <record id="amazon_marketplace_ca" model="amazon.marketplace">
+        <field name="name">Canada</field>
+        <field name="code">CA</field>
+        <field name="amazon_id">A2EUQ1WTGCTBG2</field>
+        <field name="region">na</field>
+        <field name="country_id" ref="base.ca" />
+        <field name="currency_id" ref="base.CAD" />
+        <field name="tax_included" eval="False" />
+    </record>
+    <record id="amazon_marketplace_mx" model="amazon.marketplace">
+        <field name="name">Mexico</field>
+        <field name="code">MX</field>
+        <field name="amazon_id">A1AM78C64UM0Y8</field>
+        <field name="region">na</field>
+        <field name="country_id" ref="base.mx" />
+        <field name="currency_id" ref="base.MXN" />
+        <field name="tax_included" eval="False" />
+    </record>
+    <record id="amazon_marketplace_br" model="amazon.marketplace">
+        <field name="name">Brazil</field>
+        <field name="code">BR</field>
+        <field name="amazon_id">A2Q3Y263D00KWC</field>
+        <field name="region">na</field>
+        <field name="country_id" ref="base.br" />
+        <field name="currency_id" ref="base.BRL" />
+        <field name="tax_included" eval="False" />
+    </record>
+    <record id="amazon_marketplace_jp" model="amazon.marketplace">
+        <field name="name">Japan</field>
+        <field name="code">JP</field>
+        <field name="amazon_id">A1VC38T7YXB528</field>
+        <field name="region">fe</field>
+        <field name="country_id" ref="base.jp" />
+        <field name="currency_id" ref="base.JPY" />
+    </record>
+    <record id="amazon_marketplace_au" model="amazon.marketplace">
+        <field name="name">Australia</field>
+        <field name="code">AU</field>
+        <field name="amazon_id">A39IBJ37TRP1C6</field>
+        <field name="region">fe</field>
+        <field name="country_id" ref="base.au" />
+        <field name="currency_id" ref="base.AUD" />
+    </record>
+    <record id="amazon_marketplace_sg" model="amazon.marketplace">
+        <field name="name">Singapore</field>
+        <field name="code">SG</field>
+        <field name="amazon_id">A19VAU5U5O7RUS</field>
+        <field name="region">fe</field>
+        <field name="country_id" ref="base.sg" />
+        <field name="currency_id" ref="base.SGD" />
+    </record>
+</odoo>
