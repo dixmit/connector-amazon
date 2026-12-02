@@ -1,0 +1,2604 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* connector_amazon
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 14:48+0000\n"
+"PO-Revision-Date: 2026-11-30 14:48+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: connector_amazon
+#. odoo-python
+#: code:addons/connector_amazon/models/amazon_account.py:0
+msgid "%(created)s marketplaces added, %(unknown)s unknown."
+msgstr ""
+
+#. module: connector_amazon
+#. odoo-python
+#: code:addons/connector_amazon/models/amazon_account.py:0
+msgid "%(done)s of %(total)s reports downloaded."
+msgstr ""
+
+#. module: connector_amazon
+#. odoo-python
+#: code:addons/connector_amazon/models/amazon_account.py:0
+msgid "%(new)s orders received, %(errors)s with errors."
+msgstr ""
+
+#. module: connector_amazon
+#. odoo-python
+#: code:addons/connector_amazon/models/amazon_account.py:0
+msgid "%(total)s SKUs read, %(diff)s with discrepancies."
+msgstr ""
+
+#. module: connector_amazon
+#. odoo-python
+#: code:addons/connector_amazon/models/amazon_account.py:0
+msgid "%(total)s shipments processed, %(failed)s with errors."
+msgstr ""
+
+#. module: connector_amazon
+#. odoo-python
+#: code:addons/connector_amazon/models/amazon_account.py:0
+msgid "%s prices updated."
+msgstr ""
+
+#. module: connector_amazon
+#. odoo-python
+#: code:addons/connector_amazon/models/amazon_account.py:0
+msgid "%s reports requested."
+msgstr ""
+
+#. module: connector_amazon
+#. odoo-python
+#: code:addons/connector_amazon/models/amazon_account.py:0
+msgid "%s reports requested. Check them later with 'Check Reports'."
+msgstr ""
+
+#. module: connector_amazon
+#. odoo-python
+#: code:addons/connector_amazon/models/amazon_account.py:0
+msgid "%s settlement reports downloaded."
+msgstr ""
+
+#. module: connector_amazon
+#. odoo-python
+#: code:addons/connector_amazon/models/amazon_account.py:0
+msgid "%s shipments checked."
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_inbound_shipment__content_source__barcode_2d
+msgid "2D barcode"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.constraint,message:connector_amazon.constraint_amazon_account_warehouse_uniq
+msgid "A warehouse can only belong to one Amazon account."
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_account__access_token
+msgid "Access Token"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_account_marketplace__account_id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inbound_shipment__account_id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inventory_line__account_id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_listing__account_id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_payload__account_id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_reimbursement__account_id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_report_request__account_id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_return__account_id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_sale_order__account_id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_settlement__account_id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_settlement_concept__account_id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_stock_mixin__account_id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_sync_log__account_id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_sync_run__account_id
+#: model_terms:ir.ui.view,arch_db:connector_amazon.amazon_listing_view_search
+msgid "Account"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.actions.act_window,name:connector_amazon.amazon_account_marketplace_action
+#: model:ir.ui.menu,name:connector_amazon.amazon_account_marketplace_menu
+msgid "Account Marketplaces"
+msgstr ""
+
+#. module: connector_amazon
+#: model_terms:ir.ui.view,arch_db:connector_amazon.amazon_account_view_form
+msgid "Account name"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.actions.act_window,name:connector_amazon.amazon_account_action
+#: model:ir.ui.menu,name:connector_amazon.amazon_account_menu
+msgid "Accounts"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inbound_shipment__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_account__active
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_account_marketplace__active
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_listing__active
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_marketplace__active
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_settlement_concept__active
+msgid "Active"
+msgstr ""
+
+#. module: connector_amazon
+#: model_terms:ir.ui.view,arch_db:connector_amazon.amazon_inventory_adjust_wizard_view_form
+msgid "Adjust"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model,name:connector_amazon.model_amazon_inventory_adjust_wizard
+msgid "Adjust Odoo stock to Amazon"
+msgstr ""
+
+#. module: connector_amazon
+#: model_terms:ir.ui.view,arch_db:connector_amazon.amazon_inventory_line_view_list
+msgid "Adjust Odoo to Amazon"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_settlement_line__adjustment_ref
+msgid "Adjustment ID"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model,name:connector_amazon.model_amazon_inventory_adjust_line
+msgid "Adjustment line"
+msgstr ""
+
+#. module: connector_amazon
+#: model:res.groups,name:connector_amazon.res_groups_group_manager
+msgid "Administrator"
+msgstr ""
+
+#. module: connector_amazon
+#. odoo-python
+#: code:addons/connector_amazon/models/amazon_account.py:0
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_inbound_shipment__label_owner__amazon
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_inbound_shipment__prep_owner__amazon
+msgid "Amazon"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inventory_line__amazon_qty
+msgid "Amazon (on hand)"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model,name:connector_amazon.model_amazon_account_marketplace
+msgid "Amazon Account Marketplace"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model,name:connector_amazon.model_amazon_return
+msgid "Amazon Customer Return"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.module.category,name:connector_amazon.module_category_amazon_fba
+#: model:ir.ui.menu,name:connector_amazon.amazon_fba_menu
+#: model:res.groups.privilege,name:connector_amazon.res_groups_privilege_amazon_fba
+msgid "Amazon FBA"
+msgstr ""
+
+#. module: connector_amazon
+#. odoo-python
+#: code:addons/connector_amazon/models/amazon_account.py:0
+msgid "Amazon FBA - %s"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model,name:connector_amazon.model_amazon_inbound_shipment
+msgid "Amazon FBA Inbound Shipment"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model,name:connector_amazon.model_amazon_inbound_shipment_line
+msgid "Amazon FBA Inbound Shipment Line"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model,name:connector_amazon.model_amazon_inventory_line
+msgid "Amazon FBA Inventory"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model,name:connector_amazon.model_amazon_inbound_shipment_fba
+msgid "Amazon FBA Shipment"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_stock_picking__amazon_inbound_ids
+msgid "Amazon FBA Shipments"
+msgstr ""
+
+#. module: connector_amazon
+#. odoo-python
+#: code:addons/connector_amazon/models/amazon_inventory.py:0
+msgid "Amazon FBA inventory adjustment"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.actions.server,name:connector_amazon.ir_cron_amazon_advance_inbound_ir_actions_server
+msgid "Amazon FBA: advance and track inbound shipments"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.actions.server,name:connector_amazon.ir_cron_amazon_process_payloads_ir_actions_server
+msgid "Amazon FBA: process received payloads"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.actions.server,name:connector_amazon.ir_cron_amazon_returns_reimbursements_ir_actions_server
+msgid "Amazon FBA: request returns and reimbursements"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.actions.server,name:connector_amazon.ir_cron_amazon_run_scheduled_tasks_ir_actions_server
+msgid "Amazon FBA: run scheduled synchronizations"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model,name:connector_amazon.model_amazon_listing
+msgid "Amazon Listing"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model,name:connector_amazon.model_amazon_marketplace
+msgid "Amazon Marketplace"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model,name:connector_amazon.model_amazon_sale_order
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_reimbursement__amazon_order_id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_return__amazon_order_id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_settlement_line__order_ref
+msgid "Amazon Order"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_sale_order__amazon_order_id
+msgid "Amazon Order ID"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model,name:connector_amazon.model_amazon_payload
+msgid "Amazon Payload"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_account__settlement_account_id
+msgid "Amazon Receivable Account"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model,name:connector_amazon.model_amazon_reimbursement
+msgid "Amazon Reimbursement"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_report_request__amazon_report_id
+msgid "Amazon Report"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model,name:connector_amazon.model_amazon_report_request
+msgid "Amazon Report Request"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model,name:connector_amazon.model_amazon_account
+msgid "Amazon Seller Account"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model,name:connector_amazon.model_amazon_settlement
+msgid "Amazon Settlement"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model,name:connector_amazon.model_amazon_settlement_concept
+msgid "Amazon Settlement Concept"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model,name:connector_amazon.model_amazon_settlement_line
+msgid "Amazon Settlement Line"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inbound_shipment_fba__amazon_shipment_id
+msgid "Amazon Shipment"
+msgstr ""
+
+#. module: connector_amazon
+#: model_terms:ir.ui.view,arch_db:connector_amazon.amazon_inbound_shipment_view_form
+msgid "Amazon Shipments"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model,name:connector_amazon.model_amazon_sync_log
+msgid "Amazon Synchronization Log"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model,name:connector_amazon.model_amazon_sync_run
+msgid "Amazon Synchronization Run"
+msgstr ""
+
+#. module: connector_amazon
+#. odoo-python
+#: code:addons/connector_amazon/models/amazon_inbound_shipment.py:0
+msgid "Amazon failed the step %(step)s: %(problems)s"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,help:connector_amazon.field_amazon_payload__external_id
+msgid "Amazon identifier (order, report, settlement...)"
+msgstr ""
+
+#. module: connector_amazon
+#. odoo-python
+#: code:addons/connector_amazon/models/amazon_inbound_shipment.py:0
+msgid "Amazon offered no packing options."
+msgstr ""
+
+#. module: connector_amazon
+#. odoo-python
+#: code:addons/connector_amazon/models/amazon_inbound_shipment.py:0
+msgid "Amazon offered no placement options."
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,help:connector_amazon.field_amazon_listing__product_type
+msgid "Amazon product type (needed to update prices)"
+msgstr ""
+
+#. module: connector_amazon
+#. odoo-python
+#: code:addons/connector_amazon/models/amazon_account.py:0
+msgid "Amazon request limit reached importing orders: resumes later."
+msgstr ""
+
+#. module: connector_amazon
+#. odoo-python
+#: code:addons/connector_amazon/models/amazon_settlement.py:0
+msgid "Amazon settlement %s"
+msgstr ""
+
+#. module: connector_amazon
+#. odoo-python
+#: code:addons/connector_amazon/models/amazon_inbound_shipment.py:0
+msgid ""
+"Amazon split the products in %s packing groups. Complete the packing in "
+"Seller Central: only one group is supported."
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_settlement_line__amount
+msgid "Amount"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_settlement_concept__amount_description
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_settlement_line__amount_description
+msgid "Amount Description"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_reimbursement__amount_per_unit
+msgid "Amount Per Unit"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_reimbursement__amount_total
+msgid "Amount Total"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_settlement_concept__amount_type
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_settlement_line__amount_type
+msgid "Amount Type"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inventory_adjust_line__apply
+msgid "Apply"
+msgstr ""
+
+#. module: connector_amazon
+#: model_terms:ir.ui.view,arch_db:connector_amazon.amazon_reimbursement_view_list
+#: model_terms:ir.ui.view,arch_db:connector_amazon.amazon_return_view_list
+msgid "Apply to Stock"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_reimbursement__approval_date
+msgid "Approval Date"
+msgstr ""
+
+#. module: connector_amazon
+#: model_terms:ir.ui.view,arch_db:connector_amazon.amazon_account_view_form
+#: model_terms:ir.ui.view,arch_db:connector_amazon.amazon_listing_view_search
+msgid "Archived"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_sync_run__arguments
+msgid "Arguments"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,help:connector_amazon.field_amazon_sync_run__arguments
+msgid "Arguments passed to the task."
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inventory_line__asin
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_listing__asin
+msgid "Asin"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inbound_shipment__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: connector_amazon
+#: model:amazon.marketplace,name:connector_amazon.amazon_marketplace_au
+msgid "Australia"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_account__auth_error_message
+msgid "Auth Error Message"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_account__state__auth_error
+msgid "Authentication error"
+msgstr ""
+
+#. module: connector_amazon
+#: model_terms:ir.ui.view,arch_db:connector_amazon.amazon_listing_view_list
+msgid "Auto-map"
+msgstr ""
+
+#. module: connector_amazon
+#: model_terms:ir.ui.view,arch_db:connector_amazon.amazon_inbound_shipment_view_form
+msgid "Back to Draft"
+msgstr ""
+
+#. module: connector_amazon
+#: model_terms:ir.ui.view,arch_db:connector_amazon.amazon_settlement_view_form
+msgid "Balance"
+msgstr ""
+
+#. module: connector_amazon
+#: model:amazon.marketplace,name:connector_amazon.amazon_marketplace_be
+msgid "Belgium"
+msgstr ""
+
+#. module: connector_amazon
+#: model_terms:ir.ui.view,arch_db:connector_amazon.amazon_inbound_shipment_view_form
+msgid "Box"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inbound_shipment__box_count
+msgid "Box Count"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inbound_shipment__box_height
+msgid "Box Height"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inbound_shipment__box_length
+msgid "Box Length"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inbound_shipment__box_width
+msgid "Box Width"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inbound_shipment__box_weight
+msgid "Box weight (kg)"
+msgstr ""
+
+#. module: connector_amazon
+#: model:amazon.marketplace,name:connector_amazon.amazon_marketplace_br
+msgid "Brazil"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_settlement__bridge_line_id
+msgid "Bridge Line"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,help:connector_amazon.field_amazon_account__settlement_account_id
+msgid ""
+"Bridge account: each settlement debits its net amount here and the bank "
+"reconciliation of the deposit clears it."
+msgstr ""
+
+#. module: connector_amazon
+#: model:amazon.marketplace,name:connector_amazon.amazon_marketplace_ca
+msgid "Canada"
+msgstr ""
+
+#. module: connector_amazon
+#: model_terms:ir.ui.view,arch_db:connector_amazon.amazon_inbound_shipment_view_form
+#: model_terms:ir.ui.view,arch_db:connector_amazon.amazon_inventory_adjust_wizard_view_form
+msgid "Cancel"
+msgstr ""
+
+#. module: connector_amazon
+#: model_terms:ir.ui.view,arch_db:connector_amazon.amazon_settlement_view_form
+msgid "Cancel Entry"
+msgstr ""
+
+#. module: connector_amazon
+#. odoo-python
+#: code:addons/connector_amazon/models/amazon_inbound_shipment.py:0
+msgid ""
+"Cancel the shipment in Seller Central. It cannot be cancelled from here once"
+" it exists in Amazon."
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_inbound_shipment__state__cancelled
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_report_request__state__cancelled
+msgid "Cancelled"
+msgstr ""
+
+#. module: connector_amazon
+#: model_terms:ir.ui.view,arch_db:connector_amazon.amazon_settlement_view_form
+msgid "Check Reconciliation"
+msgstr ""
+
+#. module: connector_amazon
+#: model_terms:ir.ui.view,arch_db:connector_amazon.amazon_account_view_form
+msgid "Check Reports"
+msgstr ""
+
+#. module: connector_amazon
+#: model_terms:ir.ui.view,arch_db:connector_amazon.amazon_report_request_view_form
+#: model_terms:ir.ui.view,arch_db:connector_amazon.amazon_report_request_view_list
+msgid "Check Status"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_sync_run__task__poll_reports
+msgid "Check reports"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_payload__checksum
+msgid "Checksum"
+msgstr ""
+
+#. module: connector_amazon
+#: model_terms:ir.ui.view,arch_db:connector_amazon.amazon_settlement_view_form
+msgid "Classify"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_account__lwa_client_id
+msgid "Client ID"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_account__lwa_client_secret
+msgid "Client Secret"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_inbound_shipment__state__closed
+msgid "Closed"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_marketplace__code
+msgid "Code"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_account__company_id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_account_marketplace__company_id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inbound_shipment__company_id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inbound_shipment_fba__company_id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inbound_shipment_line__company_id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inventory_line__company_id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_listing__company_id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_payload__company_id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_reimbursement__company_id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_report_request__company_id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_return__company_id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_sale_order__company_id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_settlement__company_id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_settlement_concept__company_id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_settlement_line__company_id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_stock_mixin__company_id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_sync_log__company_id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_sync_run__company_id
+msgid "Company"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_settlement_line__concept_id
+msgid "Concept"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.ui.menu,name:connector_amazon.amazon_configuration_menu
+msgid "Configuration"
+msgstr ""
+
+#. module: connector_amazon
+#. odoo-python
+#: code:addons/connector_amazon/models/amazon_settlement.py:0
+msgid ""
+"Configure the settlement journal and the bridge account of the Amazon "
+"account first."
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_inbound_shipment__step__packing_confirm
+msgid "Confirm packing option"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_inbound_shipment__step__placement_confirm
+msgid "Confirm placement option"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_inbound_shipment__state__confirmed
+msgid "Confirmed"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_account__state__connected
+msgid "Connected"
+msgstr ""
+
+#. module: connector_amazon
+#. odoo-python
+#: code:addons/connector_amazon/models/amazon_account.py:0
+msgid "Connection successful."
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_payload__content
+msgid "Content"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inbound_shipment__content_source
+msgid "Content Source"
+msgstr ""
+
+#. module: connector_amazon
+#. odoo-python
+#: code:addons/connector_amazon/models/amazon_inbound_shipment.py:0
+msgid "Contents can only be provided automatically for a single box."
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_inbound_shipment__content_source__box_content_provided
+msgid "Contents provided (single box)"
+msgstr ""
+
+#. module: connector_amazon
+#: model_terms:ir.ui.view,arch_db:connector_amazon.amazon_inbound_shipment_view_form
+msgid "Continue"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_marketplace__country_id
+msgid "Country"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,help:connector_amazon.field_amazon_marketplace__code
+msgid "Country code used by Amazon (e.g. ES)"
+msgstr ""
+
+#. module: connector_amazon
+#: model_terms:ir.ui.view,arch_db:connector_amazon.stock_picking_view_form
+msgid "Create Amazon FBA Shipment"
+msgstr ""
+
+#. module: connector_amazon
+#: model_terms:ir.ui.view,arch_db:connector_amazon.amazon_account_view_form
+msgid "Create FBA Warehouse"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_sync_run__task__inbound_advance
+msgid "Create FBA shipments"
+msgstr ""
+
+#. module: connector_amazon
+#: model_terms:ir.ui.view,arch_db:connector_amazon.amazon_listing_view_list
+msgid "Create Products"
+msgstr ""
+
+#. module: connector_amazon
+#: model_terms:ir.ui.view,arch_db:connector_amazon.amazon_inbound_shipment_view_form
+msgid "Create in Amazon"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_inbound_shipment__step__plan
+msgid "Create plan"
+msgstr ""
+
+#. module: connector_amazon
+#. odoo-python
+#: code:addons/connector_amazon/models/amazon_account.py:0
+msgid "Create the FBA warehouse of the account first."
+msgstr ""
+
+#. module: connector_amazon
+#. odoo-python
+#: code:addons/connector_amazon/models/stock_picking.py:0
+msgid ""
+"Create the shipment from Amazon FBA > Inbound Shipments and choose the "
+"account."
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_account__create_uid
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_account_marketplace__create_uid
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inbound_shipment__create_uid
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inbound_shipment_fba__create_uid
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inbound_shipment_line__create_uid
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inventory_adjust_line__create_uid
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inventory_adjust_wizard__create_uid
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inventory_line__create_uid
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_listing__create_uid
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_marketplace__create_uid
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_payload__create_uid
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_reimbursement__create_uid
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_report_request__create_uid
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_return__create_uid
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_sale_order__create_uid
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_settlement__create_uid
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_settlement_concept__create_uid
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_settlement_line__create_uid
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_sync_log__create_uid
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_sync_run__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_account__create_date
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_account_marketplace__create_date
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inbound_shipment__create_date
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inbound_shipment_fba__create_date
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inbound_shipment_line__create_date
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inventory_adjust_line__create_date
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inventory_adjust_wizard__create_date
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inventory_line__create_date
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_listing__create_date
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_marketplace__create_date
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_payload__create_date
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_reimbursement__create_date
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_report_request__create_date
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_return__create_date
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_sale_order__create_date
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_settlement__create_date
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_settlement_concept__create_date
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_settlement_line__create_date
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_sync_log__create_date
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_sync_run__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_inbound_shipment__state__processing
+msgid "Creating in Amazon"
+msgstr ""
+
+#. module: connector_amazon
+#: model_terms:ir.ui.view,arch_db:connector_amazon.amazon_account_view_form
+msgid "Credentials"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_listing__currency_id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_marketplace__currency_id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_settlement__currency_id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_settlement_line__currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_reimbursement__currency_name
+msgid "Currency Name"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,help:connector_amazon.field_amazon_listing__fulfillment_channel
+msgid "DEFAULT for merchant, AMAZON_* for FBA"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_sync_log__date
+msgid "Date"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_report_request__date_end
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_settlement__date_end
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_sync_run__date_end
+msgid "Date End"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_payload__date_processed
+msgid "Date Processed"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_payload__date_received
+msgid "Date Received"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_report_request__date_requested
+msgid "Date Requested"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_report_request__date_start
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_settlement__date_start
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_sync_run__date_start
+msgid "Date Start"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_settlement__deposit_date
+msgid "Deposit Date"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,help:connector_amazon.field_amazon_inbound_shipment__marketplace_id
+msgid "Destination marketplace of the shipment."
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_return__disposition
+msgid "Detailed disposition"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inbound_shipment_line__qty_diff
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_settlement__difference
+msgid "Difference"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inventory_adjust_line__diff
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inventory_line__diff
+msgid "Difference (Amazon - Odoo)"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inventory_adjust_line__diff_unfulfillable
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inventory_line__diff_unfulfillable
+msgid "Difference unfulfillable"
+msgstr ""
+
+#. module: connector_amazon
+#: model_terms:ir.ui.view,arch_db:connector_amazon.amazon_inventory_line_view_search
+msgid "Discrepancies"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_inventory_line__state__discrepancy
+msgid "Discrepancy"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_account__display_name
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_account_marketplace__display_name
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inbound_shipment__display_name
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inbound_shipment_fba__display_name
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inbound_shipment_line__display_name
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inventory_adjust_line__display_name
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inventory_adjust_wizard__display_name
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inventory_line__display_name
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_listing__display_name
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_marketplace__display_name
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_payload__display_name
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_reimbursement__display_name
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_report_request__display_name
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_return__display_name
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_sale_order__display_name
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_settlement__display_name
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_settlement_concept__display_name
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_settlement_line__display_name
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_stock_mixin__display_name
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_sync_log__display_name
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_sync_run__display_name
+#: model:ir.model.fields,field_description:connector_amazon.field_stock_picking__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_inbound_shipment__step__done
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_reimbursement__state__done
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_report_request__state__done
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_return__state__done
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_stock_mixin__state__done
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_sync_run__state__done
+msgid "Done"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_inbound_shipment__state__draft
+msgid "Draft"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_listing__ean
+msgid "Ean"
+msgstr ""
+
+#. module: connector_amazon
+#: model:amazon.marketplace,name:connector_amazon.amazon_marketplace_eg
+msgid "Egypt"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,help:connector_amazon.field_amazon_settlement_concept__amount_description
+#: model:ir.model.fields,help:connector_amazon.field_amazon_settlement_concept__amount_type
+#: model:ir.model.fields,help:connector_amazon.field_amazon_settlement_concept__transaction_type
+msgid "Empty: any"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,help:connector_amazon.field_amazon_report_request__date_end
+msgid "End of the data requested (optional)"
+msgstr ""
+
+#. module: connector_amazon
+#: model_terms:ir.ui.view,arch_db:connector_amazon.amazon_settlement_view_form
+msgid "Entry"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_inbound_shipment__state__error
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_payload__state__error
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_sync_log__level__error
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_sync_run__state__error
+msgid "Error"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.actions.act_window,name:connector_amazon.amazon_sync_log_action
+#: model:ir.ui.menu,name:connector_amazon.amazon_sync_log_menu
+msgid "Error Log"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inbound_shipment__error_message
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_payload__error_message
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_report_request__error_message
+msgid "Error Message"
+msgstr ""
+
+#. module: connector_amazon
+#: model_terms:ir.ui.view,arch_db:connector_amazon.amazon_inbound_shipment_view_search
+#: model_terms:ir.ui.view,arch_db:connector_amazon.amazon_payload_view_search
+#: model_terms:ir.ui.view,arch_db:connector_amazon.amazon_sync_log_view_search
+msgid "Errors"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_account__region__eu
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_marketplace__region__eu
+msgid "Europe"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_payload__external_id
+msgid "External"
+msgstr ""
+
+#. module: connector_amazon
+#: model_terms:ir.ui.view,arch_db:connector_amazon.amazon_listing_view_search
+msgid "FBA"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_account__fba_location_id
+msgid "FBA Location"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_account__warehouse_id
+msgid "FBA Warehouse"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_report_request__state__failed
+msgid "Failed"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_account__region__fe
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_marketplace__region__fe
+msgid "Far East"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inbound_shipment__fba_shipment_ids
+msgid "Fba Shipment"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_payload__filename
+msgid "Filename"
+msgstr ""
+
+#. module: connector_amazon
+#. odoo-python
+#: code:addons/connector_amazon/models/amazon_listing.py:0
+msgid "Fill the Seller ID of the account."
+msgstr ""
+
+#. module: connector_amazon
+#. odoo-python
+#: code:addons/connector_amazon/models/amazon_inbound_shipment.py:0
+msgid "Fill the dimensions of the box."
+msgstr ""
+
+#. module: connector_amazon
+#. odoo-python
+#: code:addons/connector_amazon/models/amazon_inbound_shipment.py:0
+msgid "Fill the weight of the box."
+msgstr ""
+
+#. module: connector_amazon
+#. odoo-python
+#: code:addons/connector_amazon/models/amazon_sync_run.py:0
+msgid "Finished successfully."
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,help:connector_amazon.field_amazon_account__orders_start_date
+msgid ""
+"First import of orders: orders updated after this date. By default the last "
+"7 days."
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inventory_line__fnsku
+msgid "Fnsku"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inbound_shipment__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inbound_shipment__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: connector_amazon
+#: model:amazon.marketplace,name:connector_amazon.amazon_marketplace_fr
+msgid "France"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inventory_line__fulfillable
+msgid "Fulfillable"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,help:connector_amazon.field_amazon_inventory_line__amazon_qty
+msgid "Fulfillable plus reserved."
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_listing__fulfillment_channel
+msgid "Fulfillment Channel"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_inbound_shipment__step__packing_generate
+msgid "Generate packing options"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_inbound_shipment__step__placement_generate
+msgid "Generate placement options"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_payload__payload_type__generic
+msgid "Generic"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,help:connector_amazon.field_amazon_account_marketplace__partner_id
+msgid ""
+"Generic customer used for the orders of this marketplace. No buyer personal "
+"data is stored."
+msgstr ""
+
+#. module: connector_amazon
+#: model:amazon.marketplace,name:connector_amazon.amazon_marketplace_de
+msgid "Germany"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inbound_shipment__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_account__id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_account_marketplace__id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inbound_shipment__id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inbound_shipment_fba__id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inbound_shipment_line__id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inventory_adjust_line__id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inventory_adjust_wizard__id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inventory_line__id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_listing__id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_marketplace__id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_payload__id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_reimbursement__id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_report_request__id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_return__id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_sale_order__id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_settlement__id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_settlement_concept__id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_settlement_line__id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_stock_mixin__id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_sync_log__id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_sync_run__id
+#: model:ir.model.fields,field_description:connector_amazon.field_stock_picking__id
+msgid "ID"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,help:connector_amazon.field_amazon_inbound_shipment__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,help:connector_amazon.field_amazon_inbound_shipment__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: connector_amazon
+#: model_terms:ir.ui.view,arch_db:connector_amazon.amazon_account_view_form
+msgid "Import Listings"
+msgstr ""
+
+#. module: connector_amazon
+#: model_terms:ir.ui.view,arch_db:connector_amazon.amazon_account_view_form
+msgid "Import Orders"
+msgstr ""
+
+#. module: connector_amazon
+#: model_terms:ir.ui.view,arch_db:connector_amazon.amazon_account_view_form
+msgid "Import Reimbursements"
+msgstr ""
+
+#. module: connector_amazon
+#: model_terms:ir.ui.view,arch_db:connector_amazon.amazon_account_view_form
+msgid "Import Returns"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_sync_run__task__listings
+msgid "Import listings"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_sync_run__task__orders
+msgid "Import orders"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_sync_run__task__reimbursements
+msgid "Import reimbursements"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_sync_run__task__returns
+msgid "Import returns"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_sync_run__task__settlements
+msgid "Import settlements"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_settlement__state__imported
+msgid "Imported"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_inbound_shipment__state__in_transit
+msgid "In transit"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inbound_shipment_fba__inbound_id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inbound_shipment_line__inbound_id
+msgid "Inbound"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inbound_shipment__inbound_plan_id
+msgid "Inbound Plan"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inventory_line__inbound_receiving
+msgid "Inbound Receiving"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.actions.act_window,name:connector_amazon.amazon_inbound_shipment_action
+#: model:ir.ui.menu,name:connector_amazon.amazon_inbound_shipment_menu
+msgid "Inbound Shipments"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inventory_line__inbound_shipped
+msgid "Inbound Shipped"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inventory_line__inbound_working
+msgid "Inbound Working"
+msgstr ""
+
+#. module: connector_amazon
+#: model:amazon.marketplace,name:connector_amazon.amazon_marketplace_in
+msgid "India"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_sync_log__level__info
+msgid "Information"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.actions.act_window,name:connector_amazon.amazon_inventory_line_action
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inventory_adjust_line__inventory_id
+#: model:ir.ui.menu,name:connector_amazon.amazon_inventory_line_menu
+msgid "Inventory"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_account__inventory_marketplace_id
+msgid "Inventory Marketplace"
+msgstr ""
+
+#. module: connector_amazon
+#: model:amazon.marketplace,name:connector_amazon.amazon_marketplace_ie
+msgid "Ireland"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_listing__is_fba
+msgid "Is Fba"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inbound_shipment__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_return__is_sellable
+msgid "Is Sellable"
+msgstr ""
+
+#. module: connector_amazon
+#: model:amazon.marketplace,name:connector_amazon.amazon_marketplace_it
+msgid "Italy"
+msgstr ""
+
+#. module: connector_amazon
+#: model:amazon.marketplace,name:connector_amazon.amazon_marketplace_jp
+msgid "Japan"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_reimbursement__key
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_return__key
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_stock_mixin__key
+msgid "Key"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inbound_shipment__label_owner
+msgid "Label Owner"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inventory_line__last_adjustment
+msgid "Last Adjustment"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_account_marketplace__last_order_update
+msgid "Last Order Update"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_account__last_reimbursements_sync
+msgid "Last Reimbursements Sync"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_account__last_returns_sync
+msgid "Last Returns Sync"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_account__last_settlement_sync
+msgid "Last Settlement Sync"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inventory_line__last_sync
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_listing__last_sync
+msgid "Last Sync"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_sale_order__last_update
+msgid "Last Update"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_account__write_uid
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_account_marketplace__write_uid
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inbound_shipment__write_uid
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inbound_shipment_fba__write_uid
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inbound_shipment_line__write_uid
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inventory_adjust_line__write_uid
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inventory_adjust_wizard__write_uid
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inventory_line__write_uid
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_listing__write_uid
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_marketplace__write_uid
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_payload__write_uid
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_reimbursement__write_uid
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_report_request__write_uid
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_return__write_uid
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_sale_order__write_uid
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_settlement__write_uid
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_settlement_concept__write_uid
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_settlement_line__write_uid
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_sync_log__write_uid
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_sync_run__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_account__write_date
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_account_marketplace__write_date
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inbound_shipment__write_date
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inbound_shipment_fba__write_date
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inbound_shipment_line__write_date
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inventory_adjust_line__write_date
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inventory_adjust_wizard__write_date
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inventory_line__write_date
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_listing__write_date
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_marketplace__write_date
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_payload__write_date
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_reimbursement__write_date
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_report_request__write_date
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_return__write_date
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_sale_order__write_date
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_settlement__write_date
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_settlement_concept__write_date
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_settlement_line__write_date
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_sync_log__write_date
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_sync_run__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_sync_log__level
+msgid "Level"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_return__license_plate
+msgid "License Plate"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inbound_shipment__line_ids
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inventory_adjust_wizard__line_ids
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_settlement__line_ids
+msgid "Line"
+msgstr ""
+
+#. module: connector_amazon
+#: model_terms:ir.ui.view,arch_db:connector_amazon.amazon_inbound_shipment_view_form
+msgid "Lines"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_settlement__lines_total
+msgid "Lines Total"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_account__listing_ids
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inbound_shipment_line__listing_id
+msgid "Listing"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.actions.act_window,name:connector_amazon.amazon_listing_action
+#: model:ir.ui.menu,name:connector_amazon.amazon_listing_menu
+msgid "Listings"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_payload__payload_type__listings_report
+msgid "Listings Report"
+msgstr ""
+
+#. module: connector_amazon
+#: model_terms:ir.ui.view,arch_db:connector_amazon.amazon_inbound_shipment_view_form
+msgid "Load Lines from Transfer"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_account_marketplace__location_id
+msgid "Location"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,help:connector_amazon.field_amazon_account__unfulfillable_location_id
+msgid "Location of the stock Amazon cannot sell (damaged, defective...)."
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_payload__log_ids
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_sync_run__log_ids
+msgid "Log"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_listing__state__mapped
+msgid "Mapped"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_account_marketplace__marketplace_id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inbound_shipment__marketplace_id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inventory_line__marketplace_id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_listing__marketplace_id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_payload__marketplace_id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_reimbursement__marketplace_id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_report_request__marketplace_id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_return__marketplace_id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_sale_order__marketplace_id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_stock_mixin__marketplace_id
+#: model_terms:ir.ui.view,arch_db:connector_amazon.amazon_listing_view_search
+msgid "Marketplace"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_marketplace__amazon_id
+msgid "Marketplace ID"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_settlement_line__marketplace_name
+msgid "Marketplace Name"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,help:connector_amazon.field_amazon_account__inventory_marketplace_id
+msgid ""
+"Marketplace used to read the FBA stock. With Pan-European FBA the same stock"
+" is visible from several marketplaces: reading all of them would count it "
+"twice. By default the first active marketplace."
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.actions.act_window,name:connector_amazon.amazon_marketplace_action
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_account__marketplace_ids
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_sync_run__task__marketplaces
+#: model:ir.ui.menu,name:connector_amazon.amazon_marketplace_menu
+#: model_terms:ir.ui.view,arch_db:connector_amazon.amazon_account_view_form
+msgid "Marketplaces"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,help:connector_amazon.field_amazon_account__seller_id
+msgid ""
+"Merchant Token of the seller (Seller Central > Settings > Account Info). "
+"Needed by the Listings Items API."
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_sync_log__message
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_sync_run__message
+msgid "Message"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inbound_shipment__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inbound_shipment__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: connector_amazon
+#: model:amazon.marketplace,name:connector_amazon.amazon_marketplace_mx
+msgid "Mexico"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,help:connector_amazon.field_amazon_account__settlement_journal_id
+msgid "Miscellaneous journal where the settlement entries are posted."
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.ui.menu,name:connector_amazon.amazon_monitoring_menu
+msgid "Monitoring"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_reimbursement__move_ids
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_return__move_ids
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_settlement__move_id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_stock_mixin__move_ids
+msgid "Move"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_account__name
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_listing__name
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_marketplace__name
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_settlement__name
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_settlement_concept__name
+msgid "Name"
+msgstr ""
+
+#. module: connector_amazon
+#: model:amazon.marketplace,name:connector_amazon.amazon_marketplace_nl
+msgid "Netherlands"
+msgstr ""
+
+#. module: connector_amazon
+#. odoo-python
+#: code:addons/connector_amazon/models/amazon_payload.py:0
+msgid "No processor for payload type %s."
+msgstr ""
+
+#. module: connector_amazon
+#. odoo-python
+#: code:addons/connector_amazon/models/amazon_account.py:0
+msgid "No warehouse code is available."
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_inbound_shipment__prep_owner__none
+msgid "None"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_account__region__na
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_marketplace__region__na
+msgid "North America"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_account__state__draft
+msgid "Not verified"
+msgstr ""
+
+#. module: connector_amazon
+#. odoo-python
+#: code:addons/connector_amazon/wizards/amazon_inventory_adjust_wizard.py:0
+msgid "Nothing to adjust."
+msgstr ""
+
+#. module: connector_amazon
+#. odoo-python
+#: code:addons/connector_amazon/models/amazon_sync_log.py:0
+msgid "Nothing to retry for this log."
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inbound_shipment__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inbound_shipment__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,help:connector_amazon.field_amazon_inbound_shipment__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,help:connector_amazon.field_amazon_inbound_shipment__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_inventory_line__state__ok
+msgid "OK"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inventory_line__odoo_qty
+msgid "Odoo (FBA)"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inventory_line__odoo_unfulfillable
+msgid "Odoo (unfulfillable)"
+msgstr ""
+
+#. module: connector_amazon
+#. odoo-python
+#: code:addons/connector_amazon/models/amazon_inbound_shipment.py:0
+msgid "Only draft shipments can be changed."
+msgstr ""
+
+#. module: connector_amazon
+#. odoo-python
+#: code:addons/connector_amazon/models/amazon_settlement.py:0
+msgid "Only imported settlements can be deleted."
+msgstr ""
+
+#. module: connector_amazon
+#: model_terms:ir.ui.view,arch_db:connector_amazon.amazon_inbound_shipment_view_search
+msgid "Open"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inbound_shipment__operation_id
+msgid "Operation"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,help:connector_amazon.field_amazon_account_marketplace__location_id
+msgid ""
+"Optional FBA location for this marketplace. By default the stock location of"
+" the account warehouse is used."
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_settlement_line__amazon_order_id
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_payload__payload_type__order
+msgid "Order"
+msgstr ""
+
+#. module: connector_amazon
+#. odoo-python
+#: code:addons/connector_amazon/models/amazon_order.py:0
+msgid ""
+"Order %(order)s changed in Amazon (%(new)s units, %(old)s in Odoo). Review "
+"it manually."
+msgstr ""
+
+#. module: connector_amazon
+#. odoo-python
+#: code:addons/connector_amazon/models/amazon_order.py:0
+msgid ""
+"Order %s was cancelled in Amazon but its stock already left. Register the "
+"return."
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_sale_order__order_date
+msgid "Order Date"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.actions.act_window,name:connector_amazon.amazon_sale_order_action
+#: model:ir.ui.menu,name:connector_amazon.amazon_sale_order_menu
+msgid "Orders"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_account__orders_start_date
+msgid "Orders Start Date"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,help:connector_amazon.field_amazon_account_marketplace__last_order_update
+msgid "Orders updated up to this date have been imported."
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inbound_shipment__packing_group_ids
+msgid "Packing Group"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inbound_shipment__packing_option_id
+msgid "Packing Option"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_account_marketplace__partner_id
+msgid "Partner"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_report_request__payload_id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_sale_order__payload_id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_settlement__payload_id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_sync_log__payload_id
+msgid "Payload"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_payload__payload_type
+msgid "Payload Type"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_reimbursement__state__pending
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_return__state__pending
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_stock_mixin__state__pending
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_sync_run__state__pending
+#: model_terms:ir.ui.view,arch_db:connector_amazon.amazon_payload_view_search
+msgid "Pending"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inbound_shipment__placement_option_id
+msgid "Placement Option"
+msgstr ""
+
+#. module: connector_amazon
+#: model:amazon.marketplace,name:connector_amazon.amazon_marketplace_pl
+msgid "Poland"
+msgstr ""
+
+#. module: connector_amazon
+#: model_terms:ir.ui.view,arch_db:connector_amazon.amazon_settlement_view_form
+msgid "Post Entry"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_settlement__state__posted
+msgid "Posted"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_settlement_line__posted_date
+msgid "Posted Date"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inbound_shipment__prep_owner
+msgid "Prep Owner"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_listing__price
+msgid "Price"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,help:connector_amazon.field_amazon_listing__price
+msgid "Price reported by Amazon"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_account_marketplace__pricelist_id
+msgid "Pricelist"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,help:connector_amazon.field_amazon_account_marketplace__pricelist_id
+msgid ""
+"Prices sent to Amazon for this marketplace. By default the sales price of "
+"the product is used."
+msgstr ""
+
+#. module: connector_amazon
+#: model_terms:ir.ui.view,arch_db:connector_amazon.amazon_payload_view_form
+msgid "Process"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_payload__state__processed
+msgid "Processed"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_report_request__state__processing
+msgid "Processing"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inbound_shipment_line__product_id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inventory_adjust_line__product_id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inventory_line__product_id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_listing__product_id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_reimbursement__product_id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_return__product_id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_stock_mixin__product_id
+msgid "Product"
+msgstr ""
+
+#. module: connector_amazon
+#. odoo-python
+#: code:addons/connector_amazon/models/amazon_inbound_shipment.py:0
+msgid "Product %(product)s has no listing in %(marketplace)s."
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_listing__product_type
+msgid "Product Type"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_inbound_shipment__content_source__manual_process
+msgid "Provided later (Seller Central)"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_reimbursement__qty_total
+msgid "Qty Total"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_reimbursement__qty_cash
+msgid "Qty reimbursed in cash"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_reimbursement__qty_inventory
+msgid "Qty reimbursed in inventory"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_listing__quantity
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_return__quantity
+msgid "Quantity"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,help:connector_amazon.field_amazon_inbound_shipment_line__qty_sent
+msgid "Quantity that left the warehouse."
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_inbound_shipment__step__finalize
+msgid "Read shipments"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_reimbursement__reason
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_return__reason
+msgid "Reason"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inbound_shipment__receipt_picking_id
+msgid "Receipt Picking"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inbound_shipment_line__qty_received
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_payload__state__received
+msgid "Received"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.actions.act_window,name:connector_amazon.amazon_payload_action
+#: model:ir.ui.menu,name:connector_amazon.amazon_payload_menu
+msgid "Received Data"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_inbound_shipment__state__receiving
+msgid "Receiving"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_settlement__state__reconciled
+msgid "Reconciled"
+msgstr ""
+
+#. module: connector_amazon
+#: model_terms:ir.ui.view,arch_db:connector_amazon.amazon_inventory_line_view_list
+msgid "Refresh Odoo Stock"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_account__lwa_refresh_token
+msgid "Refresh Token"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_account__region
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_account_marketplace__region
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_marketplace__region
+msgid "Region"
+msgstr ""
+
+#. module: connector_amazon
+#: model_terms:ir.ui.view,arch_db:connector_amazon.amazon_inbound_shipment_view_form
+msgid "Register Receipt"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_reimbursement__reimbursement_id
+msgid "Reimbursement"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.actions.act_window,name:connector_amazon.amazon_reimbursement_action
+#: model:ir.ui.menu,name:connector_amazon.amazon_reimbursement_menu
+msgid "Reimbursements"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_payload__payload_type__reimbursements_report
+msgid "Reimbursements Report"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_sync_log__res_model
+msgid "Related Model"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_sync_log__res_id
+msgid "Related Record"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_report_request__report_type
+msgid "Report Type"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,help:connector_amazon.field_amazon_settlement__difference
+msgid "Reported total minus the sum of the lines. It must be zero to post."
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.actions.act_window,name:connector_amazon.amazon_report_request_action
+#: model:ir.ui.menu,name:connector_amazon.amazon_report_request_menu
+msgid "Reports"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_report_request__state__requested
+msgid "Requested"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inventory_line__researching
+msgid "Researching"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inventory_line__reserved
+msgid "Reserved"
+msgstr ""
+
+#. module: connector_amazon
+#: model_terms:ir.ui.view,arch_db:connector_amazon.amazon_sync_log_view_form
+msgid "Retry"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_return__return_date
+msgid "Return Date"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.actions.act_window,name:connector_amazon.amazon_return_action
+#: model:ir.ui.menu,name:connector_amazon.amazon_return_menu
+msgid "Returns"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_payload__payload_type__returns_report
+msgid "Returns Report"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_account__run_ids
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_sync_log__run_id
+msgid "Run"
+msgstr ""
+
+#. module: connector_amazon
+#: model_terms:ir.ui.view,arch_db:connector_amazon.amazon_sync_run_view_form
+msgid "Run Again"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_sync_run__state__running
+msgid "Running"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_listing__seller_sku
+msgid "SKU"
+msgstr ""
+
+#. module: connector_amazon
+#. odoo-python
+#: code:addons/connector_amazon/models/amazon_order.py:0
+msgid ""
+"SKU %(sku)s is not mapped to a product. Map it and process the order again."
+msgstr ""
+
+#. module: connector_amazon
+#. odoo-python
+#: code:addons/connector_amazon/models/amazon_inventory.py:0
+#: code:addons/connector_amazon/models/amazon_return.py:0
+msgid "SKU %s is not mapped to a product."
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_sale_order__sale_order_id
+msgid "Sale Order"
+msgstr ""
+
+#. module: connector_amazon
+#: model:amazon.marketplace,name:connector_amazon.amazon_marketplace_sa
+msgid "Saudi Arabia"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_account__seller_id
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_inbound_shipment__label_owner__seller
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_inbound_shipment__prep_owner__seller
+msgid "Seller"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inbound_shipment_line__qty_sent
+msgid "Sent"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,help:connector_amazon.field_amazon_inbound_shipment_line__qty_diff
+msgid "Sent minus received. Positive: missing in Amazon."
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_settlement_concept__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_inbound_shipment__step__packing_info
+msgid "Set packing information"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_settlement__settlement_id
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_settlement_line__settlement_id
+msgid "Settlement"
+msgstr ""
+
+#. module: connector_amazon
+#. odoo-python
+#: code:addons/connector_amazon/models/amazon_settlement.py:0
+msgid ""
+"Settlement %(name)s has %(count)s lines without concept. Create the missing "
+"concepts and classify again."
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.actions.act_window,name:connector_amazon.amazon_settlement_concept_action
+#: model:ir.ui.menu,name:connector_amazon.amazon_settlement_concept_menu
+msgid "Settlement Concepts"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_account__settlement_journal_id
+msgid "Settlement Journal"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_payload__payload_type__settlement_report
+msgid "Settlement Report"
+msgstr ""
+
+#. module: connector_amazon
+#. odoo-python
+#: code:addons/connector_amazon/models/amazon_settlement.py:0
+msgid "Settlement balance"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.actions.act_window,name:connector_amazon.amazon_settlement_action
+#: model:ir.ui.menu,name:connector_amazon.amazon_settlement_menu
+msgid "Settlements"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inbound_shipment_fba__confirmation_id
+msgid "Shipment ID (FBA...)"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inbound_shipment__shipment_refs
+msgid "Shipment Refs"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inbound_shipment_line__qty_shipped
+msgid "Shipped (Amazon)"
+msgstr ""
+
+#. module: connector_amazon
+#: model:amazon.marketplace,name:connector_amazon.amazon_marketplace_sg
+msgid "Singapore"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inventory_line__sku
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_reimbursement__sku
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_return__sku
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_settlement_line__sku
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_stock_mixin__sku
+msgid "Sku"
+msgstr ""
+
+#. module: connector_amazon
+#: model:amazon.marketplace,name:connector_amazon.amazon_marketplace_za
+msgid "South Africa"
+msgstr ""
+
+#. module: connector_amazon
+#: model:amazon.marketplace,name:connector_amazon.amazon_marketplace_es
+msgid "Spain"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,help:connector_amazon.field_amazon_report_request__date_start
+msgid "Start of the data requested (optional)"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_account__state
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inbound_shipment__state
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inventory_line__state
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_listing__state
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_payload__state
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_reimbursement__state
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_report_request__state
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_return__state
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_settlement__state
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_stock_mixin__state
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_sync_run__state
+#: model_terms:ir.ui.view,arch_db:connector_amazon.amazon_payload_view_search
+msgid "State"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inbound_shipment_fba__status
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_listing__status
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_sale_order__status
+#: model_terms:ir.ui.view,arch_db:connector_amazon.amazon_sale_order_view_search
+msgid "Status"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inbound_shipment__step
+msgid "Step"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model,name:connector_amazon.model_amazon_stock_mixin
+msgid "Stock effect of an Amazon event"
+msgstr ""
+
+#. module: connector_amazon
+#: model:amazon.marketplace,name:connector_amazon.amazon_marketplace_se
+msgid "Sweden"
+msgstr ""
+
+#. module: connector_amazon
+#: model_terms:ir.ui.view,arch_db:connector_amazon.amazon_account_view_form
+msgid "Sync Inventory"
+msgstr ""
+
+#. module: connector_amazon
+#: model_terms:ir.ui.view,arch_db:connector_amazon.amazon_account_view_form
+msgid "Sync Marketplaces"
+msgstr ""
+
+#. module: connector_amazon
+#: model_terms:ir.ui.view,arch_db:connector_amazon.amazon_account_view_form
+msgid "Sync Settlements"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_sync_run__task__inventory
+msgid "Sync inventory"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.actions.act_window,name:connector_amazon.amazon_sync_run_action
+#: model:ir.ui.menu,name:connector_amazon.amazon_sync_run_menu
+#: model_terms:ir.ui.view,arch_db:connector_amazon.amazon_account_view_form
+msgid "Synchronizations"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_sync_run__task
+msgid "Task"
+msgstr ""
+
+#. module: connector_amazon
+#: model_terms:ir.ui.view,arch_db:connector_amazon.amazon_account_view_form
+msgid "Test Connection"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.constraint,message:connector_amazon.constraint_amazon_sale_order_order_uniq
+msgid "The Amazon order has already been imported."
+msgstr ""
+
+#. module: connector_amazon
+#: model_terms:ir.ui.view,arch_db:connector_amazon.amazon_inventory_adjust_wizard_view_form
+msgid ""
+"The Odoo stock of the selected lines will be corrected with\n"
+"                    stock moves from/to the inventory loss location so that it\n"
+"                    matches Amazon. Review the quantities and untick what must\n"
+"                    not be adjusted."
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.constraint,message:connector_amazon.constraint_amazon_inventory_line_line_uniq
+#: model:ir.model.constraint,message:connector_amazon.constraint_amazon_listing_listing_uniq
+msgid "The SKU already exists for this account and marketplace."
+msgstr ""
+
+#. module: connector_amazon
+#. odoo-python
+#: code:addons/connector_amazon/models/amazon_account.py:0
+msgid "The account already has a warehouse."
+msgstr ""
+
+#. module: connector_amazon
+#. odoo-python
+#: code:addons/connector_amazon/models/amazon_inbound_shipment.py:0
+msgid "The account has no FBA warehouse."
+msgstr ""
+
+#. module: connector_amazon
+#. odoo-python
+#: code:addons/connector_amazon/models/amazon_account.py:0
+#: code:addons/connector_amazon/models/stock_picking.py:0
+msgid "The account has no active marketplaces."
+msgstr ""
+
+#. module: connector_amazon
+#: model_terms:ir.ui.view,arch_db:connector_amazon.amazon_settlement_view_form
+msgid "The accounting entry of the settlement will be deleted."
+msgstr ""
+
+#. module: connector_amazon
+#. odoo-python
+#: code:addons/connector_amazon/models/amazon_inbound_shipment.py:0
+msgid "The address of %(partner)s is incomplete: %(missing)s."
+msgstr ""
+
+#. module: connector_amazon
+#. odoo-python
+#: code:addons/connector_amazon/models/amazon_inbound_shipment.py:0
+msgid ""
+"The destination of the transfer must be a transit location, so that the "
+"stock stays in transit until Amazon receives it."
+msgstr ""
+
+#. module: connector_amazon
+#. odoo-python
+#: code:addons/connector_amazon/models/amazon_settlement.py:0
+msgid ""
+"The lines of settlement %(name)s do not add up to the reported total "
+"(difference %(diff)s)."
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.constraint,message:connector_amazon.constraint_amazon_marketplace_amazon_id_uniq
+msgid "The marketplace ID must be unique."
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.constraint,message:connector_amazon.constraint_amazon_account_marketplace_account_marketplace_uniq
+msgid "The marketplace is already configured for this account."
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,help:connector_amazon.field_amazon_listing__push_price
+msgid ""
+"The price of the product (or of the marketplace pricelist) is sent to Amazon"
+" when it differs."
+msgstr ""
+
+#. module: connector_amazon
+#: model_terms:ir.ui.view,arch_db:connector_amazon.amazon_inbound_shipment_view_form
+msgid ""
+"The received quantities are moved to the FBA location and the differences "
+"are written off. Continue?"
+msgstr ""
+
+#. module: connector_amazon
+#. odoo-python
+#: code:addons/connector_amazon/models/amazon_settlement.py:0
+msgid "The report has no settlement ID."
+msgstr ""
+
+#. module: connector_amazon
+#. odoo-python
+#: code:addons/connector_amazon/models/amazon_inbound_shipment.py:0
+msgid "The shipment has no lines."
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.constraint,message:connector_amazon.constraint_amazon_payload_payload_uniq
+msgid "This payload has already been received."
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.constraint,message:connector_amazon.constraint_amazon_reimbursement_key_uniq
+msgid "This reimbursement has already been imported."
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.constraint,message:connector_amazon.constraint_amazon_return_key_uniq
+msgid "This return has already been imported."
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.constraint,message:connector_amazon.constraint_amazon_settlement_settlement_uniq
+msgid "This settlement already exists."
+msgstr ""
+
+#. module: connector_amazon
+#: model_terms:ir.ui.view,arch_db:connector_amazon.amazon_settlement_view_search
+msgid "To Post"
+msgstr ""
+
+#. module: connector_amazon
+#: model_terms:ir.ui.view,arch_db:connector_amazon.amazon_settlement_view_search
+msgid "To Reconcile"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_account__token_expiry
+msgid "Token Expiry"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_settlement__total_amount
+msgid "Total Amount"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,help:connector_amazon.field_amazon_settlement__total_amount
+msgid "Total of the report"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_sync_log__traceback
+msgid "Traceback"
+msgstr ""
+
+#. module: connector_amazon
+#: model_terms:ir.ui.view,arch_db:connector_amazon.amazon_account_view_form
+msgid "Track FBA Shipments"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_sync_run__task__inbound_track
+msgid "Track FBA shipments"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_settlement_concept__transaction_type
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_settlement_line__transaction_type
+msgid "Transaction Type"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model,name:connector_amazon.model_stock_picking
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inbound_shipment__picking_id
+msgid "Transfer"
+msgstr ""
+
+#. module: connector_amazon
+#: model_terms:ir.ui.view,arch_db:connector_amazon.amazon_inbound_shipment_view_form
+msgid "Transport and labels are completed in Seller Central."
+msgstr ""
+
+#. module: connector_amazon
+#: model:amazon.marketplace,name:connector_amazon.amazon_marketplace_tr
+msgid "Turkey"
+msgstr ""
+
+#. module: connector_amazon
+#: model_terms:ir.ui.view,arch_db:connector_amazon.amazon_payload_view_search
+msgid "Type"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_settlement__unclassified_count
+msgid "Unclassified Count"
+msgstr ""
+
+#. module: connector_amazon
+#. odoo-python
+#: code:addons/connector_amazon/models/amazon_account.py:0
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inventory_line__unfulfillable
+msgid "Unfulfillable"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_account__unfulfillable_location_id
+msgid "Unfulfillable Location"
+msgstr ""
+
+#. module: connector_amazon
+#: model:amazon.marketplace,name:connector_amazon.amazon_marketplace_ae
+msgid "United Arab Emirates"
+msgstr ""
+
+#. module: connector_amazon
+#: model:amazon.marketplace,name:connector_amazon.amazon_marketplace_uk
+msgid "United Kingdom"
+msgstr ""
+
+#. module: connector_amazon
+#: model:amazon.marketplace,name:connector_amazon.amazon_marketplace_us
+msgid "United States"
+msgstr ""
+
+#. module: connector_amazon
+#. odoo-python
+#: code:addons/connector_amazon/models/amazon_settlement.py:0
+msgid "Unknown or inactive currency %s."
+msgstr ""
+
+#. module: connector_amazon
+#. odoo-python
+#: code:addons/connector_amazon/models/amazon_listing.py:0
+msgid "Unknown product type for %s."
+msgstr ""
+
+#. module: connector_amazon
+#. odoo-python
+#: code:addons/connector_amazon/models/amazon_account.py:0
+msgid "Unknown synchronization task: %s"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_inventory_line__state__unmapped
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_listing__state__unmapped
+#: model_terms:ir.ui.view,arch_db:connector_amazon.amazon_inventory_line_view_search
+#: model_terms:ir.ui.view,arch_db:connector_amazon.amazon_listing_view_search
+msgid "Unmapped"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_listing__push_price
+msgid "Update Price in Amazon"
+msgstr ""
+
+#. module: connector_amazon
+#: model_terms:ir.ui.view,arch_db:connector_amazon.amazon_account_view_form
+msgid "Update Prices"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_sync_run__task__push_prices
+msgid "Update prices"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inventory_line__last_updated
+msgid "Updated by Amazon"
+msgstr ""
+
+#. module: connector_amazon
+#: model:res.groups,name:connector_amazon.res_groups_group_user
+msgid "User"
+msgstr ""
+
+#. module: connector_amazon
+#. odoo-python
+#: code:addons/connector_amazon/models/amazon_inbound_shipment.py:0
+msgid "Validate the transfer before creating the shipment."
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,help:connector_amazon.field_amazon_account__warehouse_id
+msgid ""
+"Warehouse that represents the stock held by Amazon for this account. One "
+"warehouse per account: with Pan-European FBA Amazon moves the stock between "
+"countries, so a split by marketplace in Odoo would only create false "
+"discrepancies."
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields.selection,name:connector_amazon.selection__amazon_sync_log__level__warning
+msgid "Warning"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inbound_shipment__website_message_ids
+msgid "Website Messages"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,help:connector_amazon.field_amazon_inbound_shipment__website_message_ids
+msgid "Website communication history"
+msgstr ""
+
+#. module: connector_amazon
+#: model_terms:ir.ui.view,arch_db:connector_amazon.amazon_sale_order_view_search
+msgid "Without sale order"
+msgstr ""
+
+#. module: connector_amazon
+#: model:ir.model.fields,field_description:connector_amazon.field_amazon_inventory_adjust_line__wizard_id
+msgid "Wizard"
+msgstr ""
+
+#. module: connector_amazon
+#. odoo-python
+#: code:addons/connector_amazon/models/amazon_settlement.py:0
+msgid "id"
+msgstr ""

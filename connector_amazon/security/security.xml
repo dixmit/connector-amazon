@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Dixmit
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="module_category_amazon" model="ir.module.category">
+        <field name="name">Amazon</field>
+        <field name="sequence">70</field>
+    </record>
+    <record id="res_groups_privilege_amazon" model="res.groups.privilege">
+        <field name="name">Amazon</field>
+        <field name="category_id" ref="module_category_amazon" />
+    </record>
+    <record id="res_groups_group_user" model="res.groups">
+        <field name="name">User</field>
+        <field name="sequence">10</field>
+        <field name="privilege_id" ref="res_groups_privilege_amazon" />
+        <field name="implied_ids" eval="[(4, ref('stock.group_stock_user'))]" />
+    </record>
+    <record id="res_groups_group_manager" model="res.groups">
+        <field name="name">Administrator</field>
+        <field name="sequence">20</field>
+        <field name="privilege_id" ref="res_groups_privilege_amazon" />
+        <field name="implied_ids" eval="[(4, ref('res_groups_group_user'))]" />
+        <field
+            name="user_ids"
+            eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"
+        />
+    </record>
+
+    <record id="amazon_account_rule_company" model="ir.rule">
+        <field name="name">Amazon Account: multi-company</field>
+        <field name="model_id" ref="model_amazon_account" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="amazon_account_marketplace_rule_company" model="ir.rule">
+        <field name="name">Amazon Account Marketplace: multi-company</field>
+        <field name="model_id" ref="model_amazon_account_marketplace" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="amazon_sync_run_rule_company" model="ir.rule">
+        <field name="name">Amazon Synchronization Run: multi-company</field>
+        <field name="model_id" ref="model_amazon_sync_run" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="amazon_sync_log_rule_company" model="ir.rule">
+        <field name="name">Amazon Synchronization Log: multi-company</field>
+        <field name="model_id" ref="model_amazon_sync_log" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="amazon_payload_rule_company" model="ir.rule">
+        <field name="name">Amazon Payload: multi-company</field>
+        <field name="model_id" ref="model_amazon_payload" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="amazon_listing_rule_company" model="ir.rule">
+        <field name="name">Amazon Listing: multi-company</field>
+        <field name="model_id" ref="model_amazon_listing" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="amazon_report_request_rule_company" model="ir.rule">
+        <field name="name">Amazon Report Request: multi-company</field>
+        <field name="model_id" ref="model_amazon_report_request" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="amazon_settlement_rule_company" model="ir.rule">
+        <field name="name">Amazon Settlement: multi-company</field>
+        <field name="model_id" ref="model_amazon_settlement" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="amazon_settlement_line_rule_company" model="ir.rule">
+        <field name="name">Amazon Settlement Line: multi-company</field>
+        <field name="model_id" ref="model_amazon_settlement_line" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="amazon_settlement_concept_rule_company" model="ir.rule">
+        <field name="name">Amazon Settlement Concept: multi-company</field>
+        <field name="model_id" ref="model_amazon_settlement_concept" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>
