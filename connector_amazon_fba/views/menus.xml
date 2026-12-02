@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Dixmit
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <menuitem
+        id="amazon_inbound_shipment_menu"
+        name="Inbound Shipments"
+        parent="connector_amazon.amazon_logistics_menu"
+        action="amazon_inbound_shipment_action"
+        sequence="10"
+    />
+    <menuitem
+        id="amazon_inventory_line_menu"
+        name="Inventory"
+        parent="connector_amazon.amazon_logistics_menu"
+        action="amazon_inventory_line_action"
+        sequence="20"
+    />
+    <menuitem
+        id="amazon_return_menu"
+        name="Returns"
+        parent="connector_amazon.amazon_logistics_menu"
+        action="amazon_return_action"
+        sequence="30"
+    />
+    <menuitem
+        id="amazon_reimbursement_menu"
+        name="Reimbursements"
+        parent="connector_amazon.amazon_finance_menu"
+        action="amazon_reimbursement_action"
+        sequence="20"
+    />
+</odoo>

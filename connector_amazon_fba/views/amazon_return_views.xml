@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Dixmit
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="amazon_return_view_list" model="ir.ui.view">
+        <field name="name">amazon.return.list</field>
+        <field name="model">amazon.return</field>
+        <field name="arch" type="xml">
+            <list create="0" decoration-warning="state == 'pending'">
+                <header>
+                    <button name="action_apply" type="object" string="Apply to Stock" />
+                </header>
+                <field name="return_date" />
+                <field name="account_id" />
+                <field name="amazon_order_id" />
+                <field name="sku" />
+                <field name="product_id" />
+                <field name="quantity" />
+                <field name="disposition" />
+                <field name="state" widget="badge" />
+            </list>
+        </field>
+    </record>
+    <record id="amazon_return_action" model="ir.actions.act_window">
+        <field name="name">Returns</field>
+        <field name="res_model">amazon.return</field>
+        <field name="view_mode">list</field>
+    </record>
+    <record id="amazon_reimbursement_view_list" model="ir.ui.view">
+        <field name="name">amazon.reimbursement.list</field>
+        <field name="model">amazon.reimbursement</field>
+        <field name="arch" type="xml">
+            <list create="0" decoration-warning="state == 'pending'">
+                <header>
+                    <button name="action_apply" type="object" string="Apply to Stock" />
+                </header>
+                <field name="approval_date" />
+                <field name="account_id" />
+                <field name="reimbursement_id" />
+                <field name="reason" />
+                <field name="sku" />
+                <field name="product_id" />
+                <field name="qty_cash" />
+                <field name="qty_inventory" />
+                <field name="amount_total" />
+                <field name="currency_name" />
+                <field name="state" widget="badge" />
+            </list>
+        </field>
+    </record>
+    <record id="amazon_reimbursement_action" model="ir.actions.act_window">
+        <field name="name">Reimbursements</field>
+        <field name="res_model">amazon.reimbursement</field>
+        <field name="view_mode">list</field>
+    </record>
+</odoo>

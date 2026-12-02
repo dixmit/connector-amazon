@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Dixmit
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="stock_picking_view_form" model="ir.ui.view">
+        <field name="name">stock.picking.form.amazon</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button
+                    name="action_create_amazon_inbound"
+                    type="object"
+                    string="Create Amazon FBA Shipment"
+                    invisible="state != 'done' or fba_inbound_ids or not fba_account_id"
+                    groups="connector_amazon.res_groups_group_user"
+                />
+                <field name="fba_inbound_ids" invisible="1" />
+                <field name="fba_account_id" invisible="1" />
+            </xpath>
+        </field>
+    </record>
+</odoo>
