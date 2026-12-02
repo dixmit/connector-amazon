@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Dixmit
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="amazon_inbound_shipment_view_list" model="ir.ui.view">
+        <field name="name">amazon.inbound.shipment.list</field>
+        <field name="model">amazon.inbound.shipment</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="state == 'error'">
+                <field name="picking_id" />
+                <field name="account_id" />
+                <field name="marketplace_id" />
+                <field name="inbound_plan_id" optional="show" />
+                <field name="state" widget="badge" />
+            </list>
+        </field>
+    </record>
+    <record id="amazon_inbound_shipment_view_form" model="ir.ui.view">
+        <field name="name">amazon.inbound.shipment.form</field>
+        <field name="model">amazon.inbound.shipment</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button
+                        name="action_load_lines"
+                        type="object"
+                        string="Load Lines from Transfer"
+                        invisible="state not in ('draft', 'error')"
+                    />
+                    <button
+                        name="action_submit"
+                        type="object"
+                        string="Create in Amazon"
+                        class="btn-primary"
+                        invisible="state != 'draft'"
+                    />
+                    <button
+                        name="action_advance"
+                        type="object"
+                        string="Continue"
+                        invisible="state != 'processing'"
+                    />
+                    <button
+                        name="action_register_receipt"
+                        type="object"
+                        string="Register Receipt"
+                        invisible="state not in ('receiving', 'closed') or receipt_picking_id"
+                        confirm="The received quantities are moved to the FBA location and the differences are written off. Continue?"
+                    />
+                    <button
+                        name="action_reset"
+                        type="object"
+                        string="Back to Draft"
+                        invisible="state not in ('error', 'cancelled')"
+                    />
+                    <button
+                        name="action_cancel"
+                        type="object"
+                        string="Cancel"
+                        invisible="state not in ('draft', 'error')"
+                    />
+                    <field name="state" widget="statusbar" />
+                </header>
+                <sheet>
+                    <div
+                        class="alert alert-danger"
+                        role="alert"
+                        invisible="state != 'error'"
+                    >
+                        <field name="error_message" />
+                    </div>
+                    <group>
+                        <group>
+                            <field name="picking_id" readonly="state != 'draft'" />
+                            <field name="account_id" readonly="state != 'draft'" />
+                            <field name="marketplace_id" readonly="state != 'draft'" />
+                            <field name="company_id" invisible="1" />
+                        </group>
+                        <group>
+                            <field name="label_owner" readonly="state != 'draft'" />
+                            <field name="prep_owner" readonly="state != 'draft'" />
+                            <field name="step" />
+                            <field name="inbound_plan_id" />
+                            <field name="receipt_picking_id" />
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Lines">
+                            <field name="line_ids" readonly="state != 'draft'">
+                                <list editable="bottom">
+                                    <field name="product_id" />
+                                    <field name="listing_id" />
+                                    <field name="qty_sent" />
+                                    <field name="qty_shipped" />
+                                    <field name="qty_received" />
+                                    <field
+                                        name="qty_diff"
+                                        decoration-danger="qty_diff != 0"
+                                    />
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Box">
+                            <group>
+                                <field name="content_source" />
+                                <field name="box_count" />
+                                <field name="box_length" />
+                                <field name="box_width" />
+                                <field name="box_height" />
+                                <field name="box_weight" />
+                            </group>
+                        </page>
+                        <page string="Amazon Shipments">
+                            <field name="fba_shipment_ids" readonly="1">
+                                <list>
+                                    <field name="amazon_shipment_id" />
+                                    <field name="confirmation_id" />
+                                    <field name="status" />
+                                </list>
+                            </field>
+                            <p class="text-muted">
+                                Transport and labels are completed in Seller Central.
+                            </p>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter />
+            </form>
+        </field>
+    </record>
+    <record id="amazon_inbound_shipment_view_search" model="ir.ui.view">
+        <field name="name">amazon.inbound.shipment.search</field>
+        <field name="model">amazon.inbound.shipment</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="picking_id" />
+                <field name="inbound_plan_id" />
+                <filter
+                    name="open"
+                    string="Open"
+                    domain="[('state', 'in', ('processing', 'confirmed', 'in_transit', 'receiving'))]"
+                />
+                <filter
+                    name="error"
+                    string="Errors"
+                    domain="[('state', '=', 'error')]"
+                />
+            </search>
+        </field>
+    </record>
+    <record id="amazon_inbound_shipment_action" model="ir.actions.act_window">
+        <field name="name">Inbound Shipments</field>
+        <field name="res_model">amazon.inbound.shipment</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

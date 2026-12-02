@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Dixmit
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="amazon_inventory_line_view_list" model="ir.ui.view">
+        <field name="name">amazon.inventory.line.list</field>
+        <field name="model">amazon.inventory.line</field>
+        <field name="arch" type="xml">
+            <list
+                create="0"
+                decoration-danger="state == 'discrepancy'"
+                decoration-warning="state == 'unmapped'"
+            >
+                <header>
+                    <button
+                        name="action_refresh_odoo"
+                        type="object"
+                        string="Refresh Odoo Stock"
+                    />
+                    <button
+                        name="action_open_adjust_wizard"
+                        type="object"
+                        string="Adjust Odoo to Amazon"
+                        groups="connector_amazon.res_groups_group_manager"
+                    />
+                </header>
+                <field name="account_id" />
+                <field name="sku" />
+                <field name="product_id" />
+                <field name="fulfillable" />
+                <field name="reserved" />
+                <field name="amazon_qty" />
+                <field name="odoo_qty" />
+                <field name="diff" />
+                <field name="unfulfillable" optional="show" />
+                <field name="odoo_unfulfillable" optional="show" />
+                <field name="diff_unfulfillable" optional="show" />
+                <field name="inbound_working" optional="hide" />
+                <field name="inbound_shipped" optional="hide" />
+                <field name="inbound_receiving" optional="hide" />
+                <field name="researching" optional="hide" />
+                <field name="last_sync" optional="hide" />
+                <field name="state" widget="badge" />
+            </list>
+        </field>
+    </record>
+    <record id="amazon_inventory_line_view_search" model="ir.ui.view">
+        <field name="name">amazon.inventory.line.search</field>
+        <field name="model">amazon.inventory.line</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="sku" />
+                <field name="product_id" />
+                <filter
+                    name="discrepancy"
+                    string="Discrepancies"
+                    domain="[('state', '=', 'discrepancy')]"
+                />
+                <filter
+                    name="unmapped"
+                    string="Unmapped"
+                    domain="[('state', '=', 'unmapped')]"
+                />
+            </search>
+        </field>
+    </record>
+    <record id="amazon_inventory_line_action" model="ir.actions.act_window">
+        <field name="name">Inventory</field>
+        <field name="res_model">amazon.inventory.line</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'search_default_discrepancy': 1}</field>
+    </record>
+    <record id="amazon_inventory_adjust_wizard_view_form" model="ir.ui.view">
+        <field name="name">amazon.inventory.adjust.wizard.form</field>
+        <field name="model">amazon.inventory.adjust.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <p>
+                    The Odoo stock of the selected lines will be corrected with
+                    stock moves from/to the inventory loss location so that it
+                    matches Amazon. Review the quantities and untick what must
+                    not be adjusted.
+                </p>
+                <field name="line_ids">
+                    <list create="0" delete="0" editable="bottom">
+                        <field name="apply" />
+                        <field name="inventory_id" readonly="1" />
+                        <field name="product_id" />
+                        <field name="diff" />
+                        <field name="diff_unfulfillable" />
+                    </list>
+                </field>
+                <footer>
+                    <button
+                        name="action_apply"
+                        type="object"
+                        string="Adjust"
+                        class="btn-primary"
+                    />
+                    <button string="Cancel" special="cancel" />
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

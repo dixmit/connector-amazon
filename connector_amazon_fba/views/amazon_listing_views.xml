@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Dixmit
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="amazon_listing_view_list" model="ir.ui.view">
+        <field name="name">amazon.listing.list.fba</field>
+        <field name="model">amazon.listing</field>
+        <field name="inherit_id" ref="connector_amazon.amazon_listing_view_list" />
+        <field name="arch" type="xml">
+            <field name="price" position="after">
+                <field name="is_fba" readonly="1" />
+            </field>
+        </field>
+    </record>
+    <record id="amazon_listing_view_search" model="ir.ui.view">
+        <field name="name">amazon.listing.search.fba</field>
+        <field name="model">amazon.listing</field>
+        <field name="inherit_id" ref="connector_amazon.amazon_listing_view_search" />
+        <field name="arch" type="xml">
+            <filter name="unmapped" position="before">
+                <filter name="fba" string="FBA" domain="[('is_fba', '=', True)]" />
+            </filter>
+        </field>
+    </record>
+</odoo>
