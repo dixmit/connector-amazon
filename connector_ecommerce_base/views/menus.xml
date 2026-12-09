@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Dixmit
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <menuitem
+        id="ecommerce_menu"
+        name="E-commerce"
+        sequence="80"
+        groups="connector_ecommerce_base.res_groups_group_user"
+    />
+    <menuitem
+        id="ecommerce_account_menu"
+        name="Accounts"
+        parent="ecommerce_menu"
+        action="ecommerce_account_action"
+        sequence="10"
+    />
+    <menuitem
+        id="ecommerce_sale_order_menu"
+        name="Orders"
+        parent="ecommerce_menu"
+        action="ecommerce_sale_order_action"
+        sequence="15"
+        groups="sales_team.group_sale_salesman"
+    />
+    <menuitem
+        id="ecommerce_shop_menu"
+        name="Shops"
+        parent="ecommerce_menu"
+        action="ecommerce_shop_action"
+        sequence="20"
+    />
+    <menuitem
+        id="ecommerce_listing_menu"
+        name="Listings"
+        parent="ecommerce_menu"
+        action="ecommerce_listing_action"
+        sequence="30"
+    />
+    <menuitem
+        id="ecommerce_monitoring_menu"
+        name="Monitoring"
+        parent="ecommerce_menu"
+        sequence="90"
+    />
+    <menuitem
+        id="ecommerce_sync_run_menu"
+        name="Synchronizations"
+        parent="ecommerce_monitoring_menu"
+        action="ecommerce_sync_run_action"
+        sequence="10"
+    />
+    <menuitem
+        id="ecommerce_sync_log_menu"
+        name="Error Log"
+        parent="ecommerce_monitoring_menu"
+        action="ecommerce_sync_log_action"
+        sequence="30"
+    />
+    <menuitem
+        id="ecommerce_configuration_menu"
+        name="Configuration"
+        parent="ecommerce_menu"
+        sequence="100"
+        groups="connector_ecommerce_base.res_groups_group_manager"
+    />
+</odoo>

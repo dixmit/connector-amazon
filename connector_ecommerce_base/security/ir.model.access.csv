@@ -1,0 +1,11 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_ecommerce_account_user,ecommerce.account user,model_ecommerce_account,res_groups_group_user,1,0,0,0
+access_ecommerce_account_manager,ecommerce.account manager,model_ecommerce_account,res_groups_group_manager,1,1,1,1
+access_ecommerce_shop_user,ecommerce.shop user,model_ecommerce_shop,res_groups_group_user,1,0,0,0
+access_ecommerce_shop_manager,ecommerce.shop manager,model_ecommerce_shop,res_groups_group_manager,1,1,1,1
+access_ecommerce_listing_user,ecommerce.listing user,model_ecommerce_listing,res_groups_group_user,1,1,1,0
+access_ecommerce_listing_manager,ecommerce.listing manager,model_ecommerce_listing,res_groups_group_manager,1,1,1,1
+access_ecommerce_sync_run_user,ecommerce.sync.run user,model_ecommerce_sync_run,res_groups_group_user,1,0,0,0
+access_ecommerce_sync_run_manager,ecommerce.sync.run manager,model_ecommerce_sync_run,res_groups_group_manager,1,1,1,1
+access_ecommerce_sync_log_user,ecommerce.sync.log user,model_ecommerce_sync_log,res_groups_group_user,1,0,0,0
+access_ecommerce_sync_log_manager,ecommerce.sync.log manager,model_ecommerce_sync_log,res_groups_group_manager,1,1,1,1

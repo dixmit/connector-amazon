@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Dixmit
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="ecommerce_shop_view_list" model="ir.ui.view">
+        <field name="name">ecommerce.shop.list</field>
+        <field name="model">ecommerce.shop</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="account_id" />
+                <field name="name" />
+                <field name="channel" optional="hide" />
+                <field name="partner_id" />
+                <field name="active" widget="boolean_toggle" />
+            </list>
+        </field>
+    </record>
+    <record id="ecommerce_shop_view_form" model="ir.ui.view">
+        <field name="name">ecommerce.shop.form</field>
+        <field name="model">ecommerce.shop</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group name="main">
+                        <group name="general">
+                            <field name="account_id" />
+                            <field name="name" />
+                            <field name="channel" invisible="1" />
+                            <field name="partner_id" />
+                            <field name="pricelist_id" />
+                            <field name="warehouse_id" />
+                            <field name="active" />
+                        </group>
+                        <group name="channel_settings" />
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="ecommerce_shop_action" model="ir.actions.act_window">
+        <field name="name">Shops</field>
+        <field name="res_model">ecommerce.shop</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'active_test': False}</field>
+    </record>
+</odoo>
