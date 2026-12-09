@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Dixmit
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="woocommerce_listing_view_form" model="ir.ui.view">
+        <field name="name">ecommerce.listing.form.woocommerce</field>
+        <field name="model">ecommerce.listing</field>
+        <field
+            name="inherit_id"
+            ref="connector_ecommerce_base.ecommerce_listing_view_form"
+        />
+        <field name="arch" type="xml">
+            <field name="status" position="after">
+                <field name="wc_type" invisible="channel != 'woocommerce'" />
+                <field name="wc_parent_id" invisible="channel != 'woocommerce'" />
+            </field>
+        </field>
+    </record>
+</odoo>

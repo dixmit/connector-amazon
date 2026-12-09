@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Dixmit
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="woocommerce_account_view_form" model="ir.ui.view">
+        <field name="name">ecommerce.account.form.woocommerce</field>
+        <field name="model">ecommerce.account</field>
+        <field
+            name="inherit_id"
+            ref="connector_ecommerce_base.ecommerce_account_view_form"
+        />
+        <field name="arch" type="xml">
+            <button name="action_test_connection" position="after">
+                <button
+                    name="action_wc_import_listings"
+                    type="object"
+                    string="Import Listings"
+                    invisible="channel != 'woocommerce' or state != 'connected'"
+                />
+                <button
+                    name="action_wc_import_orders"
+                    type="object"
+                    string="Import Orders"
+                    invisible="channel != 'woocommerce' or state != 'connected'"
+                />
+                <button
+                    name="action_wc_push_prices"
+                    type="object"
+                    string="Update Prices"
+                    invisible="channel != 'woocommerce' or state != 'connected'"
+                    groups="connector_ecommerce_base.res_groups_group_manager"
+                />
+            </button>
+            <group name="channel_settings" position="inside">
+                <field
+                    name="wc_url"
+                    invisible="channel != 'woocommerce'"
+                    required="channel == 'woocommerce'"
+                />
+                <field name="wc_verify_ssl" invisible="channel != 'woocommerce'" />
+                <field name="wc_import_statuses" invisible="channel != 'woocommerce'" />
+                <field
+                    name="wc_orders_start_date"
+                    invisible="channel != 'woocommerce'"
+                />
+            </group>
+            <page name="runs" position="before">
+                <page
+                    string="Credentials"
+                    name="woocommerce_credentials"
+                    groups="base.group_system"
+                    invisible="channel != 'woocommerce'"
+                >
+                    <group>
+                        <field name="wc_consumer_key" />
+                        <field name="wc_consumer_secret" password="True" />
+                    </group>
+                </page>
+            </page>
+        </field>
+    </record>
+</odoo>
