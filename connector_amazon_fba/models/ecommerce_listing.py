@@ -5,7 +5,7 @@ from odoo import api, fields, models
 
 
 class AmazonListing(models.Model):
-    _inherit = "amazon.listing"
+    _inherit = "ecommerce.listing"
 
     is_fba = fields.Boolean(compute="_compute_is_fba", store=True)
 

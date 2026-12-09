@@ -66,7 +66,7 @@ class AmazonInboundShipment(models.Model):
         tracking=True,
     )
     account_id = fields.Many2one(
-        "amazon.account", required=True, ondelete="restrict", tracking=True
+        "ecommerce.account", required=True, ondelete="restrict", tracking=True
     )
     company_id = fields.Many2one(
         related="picking_id.company_id", store=True, index=True
@@ -148,7 +148,7 @@ class AmazonInboundShipment(models.Model):
                 quantities[move.product_id] = (
                     quantities.get(move.product_id, 0.0) + move.product_uom_qty
                 )
-            listings = self.env["amazon.listing"].search(
+            listings = self.env["ecommerce.listing"].search(
                 [
                     ("account_id", "=", inbound.account_id.id),
                     ("marketplace_id", "=", inbound.marketplace_id.id),
@@ -342,7 +342,7 @@ class AmazonInboundShipment(models.Model):
     def _item_inputs(self):
         return [
             {
-                "msku": line.listing_id.seller_sku,
+                "msku": line.listing_id.sku,
                 "quantity": int(line.qty_sent),
                 "labelOwner": self.label_owner,
                 "prepOwner": self.prep_owner,
@@ -538,7 +538,7 @@ class AmazonInboundShipment(models.Model):
                         "QuantityReceived", 0
                     )
         for line in self.line_ids:
-            sku = line.listing_id.seller_sku
+            sku = line.listing_id.sku
             if sku in received:
                 line.write(
                     {"qty_shipped": shipped.get(sku, 0), "qty_received": received[sku]}

@@ -29,7 +29,7 @@ class TestReturn(AmazonCommon):
         env = cls.env
         cls.es = env.ref("connector_amazon.amazon_marketplace_es")
         cls.account.write({"state": "connected"})
-        env["amazon.account.marketplace"].create(
+        env["ecommerce.shop"].create(
             {"account_id": cls.account.id, "marketplace_id": cls.es.id}
         )
         cls.account.action_create_fba_warehouse()
@@ -38,11 +38,10 @@ class TestReturn(AmazonCommon):
             {"name": "Widget", "default_code": "SKU1", "is_storable": True}
         )
         env["stock.quant"]._update_available_quantity(cls.product, cls.fba, 10)
-        env["amazon.listing"].create(
+        env["ecommerce.listing"].create(
             {
-                "account_id": cls.account.id,
-                "marketplace_id": cls.es.id,
-                "seller_sku": "SKU1",
+                "shop_id": cls.account.shop_ids[:1].id,
+                "sku": "SKU1",
                 "product_id": cls.product.id,
             }
         )
@@ -62,7 +61,7 @@ class TestReturn(AmazonCommon):
         account = account or self.account
         run = account._schedule_task(task)
         self.assertEqual(run.state, "done", run.message)
-        account._schedule_task("poll_reports")
+        account._schedule_task("amazon_poll_reports")
 
     def _qty(self, location):
         return self.env["stock.quant"]._get_available_quantity(self.product, location)
@@ -96,14 +95,14 @@ class TestReturn(AmazonCommon):
         self.assertEqual(self._qty(self.fba), 8)
 
     def test_unmapped_return_stays_pending_until_mapped(self):
-        self.env["amazon.listing"].search([]).product_id = False
+        self.env["ecommerce.listing"].search([]).product_id = False
         self._report(
             "GET_FBA_FULFILLMENT_CUSTOMER_RETURNS_DATA", RETURNS, "fba_returns"
         )
         returns = self.env["amazon.return"].search([])
         self.assertEqual(set(returns.mapped("state")), {"pending"})
         self.assertEqual(self._qty(self.fba), 10)
-        self.env["amazon.listing"].search([]).product_id = self.product
+        self.env["ecommerce.listing"].search([]).product_id = self.product
         returns.action_apply()
         self.assertEqual(self._qty(self.fba), 12)
 
@@ -111,14 +110,14 @@ class TestReturn(AmazonCommon):
         operator = new_test_user(
             self.env,
             login="fba_operator",
-            groups="connector_amazon.res_groups_group_user",
+            groups="connector_ecommerce_base.res_groups_group_user",
         )
         manager = new_test_user(
             self.env,
             login="fba_manager",
-            groups="connector_amazon.res_groups_group_manager",
+            groups="connector_ecommerce_base.res_groups_group_manager",
         )
-        self.env["amazon.listing"].search([]).product_id = False
+        self.env["ecommerce.listing"].search([]).product_id = False
         self._report(
             "GET_FBA_FULFILLMENT_CUSTOMER_RETURNS_DATA",
             RETURNS,
@@ -132,7 +131,7 @@ class TestReturn(AmazonCommon):
             operator_returns.write({"quantity": 99})
         with self.assertRaises(AccessError):
             operator_returns.action_apply()
-        self.env["amazon.listing"].search([]).product_id = self.product
+        self.env["ecommerce.listing"].search([]).product_id = self.product
         returns.with_user(manager).action_apply()
         self.assertEqual(set(returns.mapped("state")), {"done"})
         self.assertEqual(self._qty(self.fba), 12)

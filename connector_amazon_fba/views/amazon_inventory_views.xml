@@ -21,7 +21,7 @@
                         name="action_open_adjust_wizard"
                         type="object"
                         string="Adjust Odoo to Amazon"
-                        groups="connector_amazon.res_groups_group_manager"
+                        groups="connector_ecommerce_base.res_groups_group_manager"
                     />
                 </header>
                 <field name="account_id" />

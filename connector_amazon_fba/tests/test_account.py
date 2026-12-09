@@ -21,7 +21,7 @@ class TestAccountFba(AmazonCommon):
         operator = new_test_user(
             self.env,
             login="fba_wh_operator",
-            groups="connector_amazon.res_groups_group_user",
+            groups="connector_ecommerce_base.res_groups_group_user",
         )
         warehouses = self.env["stock.warehouse"].search_count([])
         with self.assertRaises(AccessError):
@@ -31,17 +31,19 @@ class TestAccountFba(AmazonCommon):
 
     def test_orders_need_the_warehouse(self):
         self.account.write({"state": "connected"})
-        run = self.account._schedule_task("orders")
+        run = self.account._schedule_task("amazon_orders")
         self.assertEqual(run.state, "error")
         self.assertIn("FBA warehouse", run.message)
 
     def test_listing_is_fba(self):
         marketplace = self.env.ref("connector_amazon.amazon_marketplace_es")
-        listing = self.env["amazon.listing"].create(
+        shop = self.env["ecommerce.shop"].create(
+            {"account_id": self.account.id, "marketplace_id": marketplace.id}
+        )
+        listing = self.env["ecommerce.listing"].create(
             {
-                "account_id": self.account.id,
-                "marketplace_id": marketplace.id,
-                "seller_sku": "S1",
+                "shop_id": shop.id,
+                "sku": "S1",
                 "fulfillment_channel": "AMAZON_EU",
             }
         )

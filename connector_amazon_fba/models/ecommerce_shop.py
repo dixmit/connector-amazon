@@ -4,8 +4,8 @@
 from odoo import fields, models
 
 
-class AmazonAccountMarketplace(models.Model):
-    _inherit = "amazon.account.marketplace"
+class EcommerceShop(models.Model):
+    _inherit = "ecommerce.shop"
 
     fba_location_id = fields.Many2one(
         "stock.location",

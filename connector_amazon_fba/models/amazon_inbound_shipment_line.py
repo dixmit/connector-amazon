@@ -13,7 +13,7 @@ class AmazonInboundShipmentLine(models.Model):
     )
     company_id = fields.Many2one(related="inbound_id.company_id", store=True)
     product_id = fields.Many2one("product.product", required=True)
-    listing_id = fields.Many2one("amazon.listing", required=True)
+    listing_id = fields.Many2one("ecommerce.listing", required=True)
     qty_sent = fields.Float(string="Sent", help="Quantity that left the warehouse.")
     qty_shipped = fields.Float(string="Shipped (Amazon)", readonly=True)
     qty_received = fields.Float(string="Received", readonly=True)

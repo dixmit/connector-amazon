@@ -13,7 +13,7 @@
                     type="object"
                     string="Create Amazon FBA Shipment"
                     invisible="state != 'done' or fba_inbound_ids or not fba_account_id"
-                    groups="connector_amazon.res_groups_group_user"
+                    groups="connector_ecommerce_base.res_groups_group_user"
                 />
                 <field name="fba_inbound_ids" invisible="1" />
                 <field name="fba_account_id" invisible="1" />

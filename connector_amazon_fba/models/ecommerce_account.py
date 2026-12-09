@@ -10,7 +10,7 @@ from odoo.addons.connector_amazon.models.amazon_client import AmazonError
 
 
 class AmazonAccount(models.Model):
-    _inherit = "amazon.account"
+    _inherit = "ecommerce.account"
 
     fba_warehouse_id = fields.Many2one(
         "stock.warehouse",
@@ -63,13 +63,13 @@ class AmazonAccount(models.Model):
     def _get_order_warehouse(self):
         return self.fba_warehouse_id or super()._get_order_warehouse()
 
-    def _do_orders(self):
+    def _do_amazon_orders(self):
         self.ensure_one()
         if not self.fba_warehouse_id:
             raise UserError(
                 self.env._("Create the FBA warehouse of the account first.")
             )
-        return super()._do_orders()
+        return super()._do_amazon_orders()
 
     # ------------------------------------------------------------------
     # Warehouse
@@ -91,7 +91,9 @@ class AmazonAccount(models.Model):
 
     def action_create_fba_warehouse(self):
         self.ensure_one()
-        if not self.env.user.has_group("connector_amazon.res_groups_group_manager"):
+        if not self.env.user.has_group(
+            "connector_ecommerce_base.res_groups_group_manager"
+        ):
             raise AccessError(
                 self.env._("Only Amazon administrators can create the FBA warehouse.")
             )
@@ -234,7 +236,7 @@ class AmazonAccount(models.Model):
             )
         marketplace = (
             self.fba_inventory_marketplace_id
-            or self.marketplace_ids.filtered("active")[:1].marketplace_id
+            or self.shop_ids.filtered("active")[:1].marketplace_id
         )
         if not marketplace:
             raise UserError(self.env._("The account has no active marketplaces."))

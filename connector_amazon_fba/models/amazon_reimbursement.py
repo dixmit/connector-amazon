@@ -6,7 +6,7 @@ import logging
 from odoo import api, fields, models
 
 from odoo.addons.connector_amazon.models.amazon_client import parse_amazon_datetime
-from odoo.addons.connector_amazon.models.amazon_listing import _to_float
+from odoo.addons.connector_ecommerce_base.tools import to_float
 
 from .amazon_return import _key, _read_tsv
 
@@ -77,13 +77,11 @@ class AmazonReimbursement(models.Model):
                     "approval_date": parse_amazon_datetime(row.get("approval-date")),
                     "reason": row.get("reason"),
                     "amazon_order_id": row.get("amazon-order-id"),
-                    "qty_cash": _to_float(row.get("quantity-reimbursed-cash")),
-                    "qty_inventory": _to_float(
-                        row.get("quantity-reimbursed-inventory")
-                    ),
-                    "qty_total": _to_float(row.get("quantity-reimbursed-total")),
-                    "amount_per_unit": _to_float(row.get("amount-per-unit")),
-                    "amount_total": _to_float(row.get("amount-total")),
+                    "qty_cash": to_float(row.get("quantity-reimbursed-cash")),
+                    "qty_inventory": to_float(row.get("quantity-reimbursed-inventory")),
+                    "qty_total": to_float(row.get("quantity-reimbursed-total")),
+                    "amount_per_unit": to_float(row.get("amount-per-unit")),
+                    "amount_total": to_float(row.get("amount-total")),
                     "currency_name": row.get("currency-unit"),
                 }
             )

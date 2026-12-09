@@ -8,7 +8,7 @@ import io
 from odoo import api, fields, models
 
 from odoo.addons.connector_amazon.models.amazon_client import parse_amazon_datetime
-from odoo.addons.connector_amazon.models.amazon_listing import _to_float
+from odoo.addons.connector_ecommerce_base.tools import to_float
 
 
 def _read_tsv(text):
@@ -66,7 +66,7 @@ class AmazonReturn(models.Model):
         records = self.sudo()
         created = 0
         for row in _read_tsv(payload._get_text()):
-            quantity = _to_float(row.get("quantity"))
+            quantity = to_float(row.get("quantity"))
             sku = (row.get("sku") or "").strip()
             if not sku or quantity <= 0:
                 continue

@@ -14,7 +14,7 @@ class AmazonStockMixin(models.AbstractModel):
     _description = "Stock effect of an Amazon event"
 
     account_id = fields.Many2one(
-        "amazon.account", required=True, ondelete="restrict", index=True
+        "ecommerce.account", required=True, ondelete="restrict", index=True
     )
     marketplace_id = fields.Many2one("amazon.marketplace")
     company_id = fields.Many2one(related="account_id.company_id", store=True)
@@ -28,11 +28,11 @@ class AmazonStockMixin(models.AbstractModel):
 
     def _find_product(self):
         self.ensure_one()
-        listing = self.env["amazon.listing"].search(
+        listing = self.env["ecommerce.listing"].search(
             [
                 ("account_id", "=", self.account_id.id),
                 ("marketplace_id", "=", self.marketplace_id.id),
-                ("seller_sku", "=", self.sku),
+                ("sku", "=", self.sku),
             ],
             limit=1,
         )
@@ -67,7 +67,9 @@ class AmazonStockMixin(models.AbstractModel):
 
     def action_apply(self):
         """Apply the pending records to the stock (button, managers only)."""
-        if not self.env.user.has_group("connector_amazon.res_groups_group_manager"):
+        if not self.env.user.has_group(
+            "connector_ecommerce_base.res_groups_group_manager"
+        ):
             raise AccessError(
                 self.env._("Only Amazon administrators can apply them to the stock.")
             )

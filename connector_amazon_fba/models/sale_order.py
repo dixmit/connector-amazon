@@ -7,10 +7,12 @@ from odoo import models
 class SaleOrder(models.Model):
     _inherit = "sale.order"
 
-    def _amazon_deliver(self):
+    def _ecommerce_deliver(self):
         """Amazon shipped the order: the stock leaves the FBA location."""
-        result = super()._amazon_deliver()
+        result = super()._ecommerce_deliver()
         self.ensure_one()
+        if self.ecommerce_channel != "amazon":
+            return result
         pickings = self.picking_ids.filtered(
             lambda p: p.state not in ("done", "cancel")
         )

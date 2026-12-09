@@ -21,7 +21,7 @@ class TestInbound(AmazonCommon):
         env = cls.env
         cls.es = env.ref("connector_amazon.amazon_marketplace_es")
         cls.account.write({"state": "connected", "seller_id": "S"})
-        env["amazon.account.marketplace"].create(
+        env["ecommerce.shop"].create(
             {"account_id": cls.account.id, "marketplace_id": cls.es.id}
         )
         cls.account.action_create_fba_warehouse()
@@ -49,11 +49,10 @@ class TestInbound(AmazonCommon):
         env["stock.quant"]._update_available_quantity(
             cls.product, cls.own_wh.lot_stock_id, 10
         )
-        env["amazon.listing"].create(
+        env["ecommerce.listing"].create(
             {
-                "account_id": cls.account.id,
-                "marketplace_id": cls.es.id,
-                "seller_sku": "SKU1",
+                "shop_id": cls.account.shop_ids[:1].id,
+                "sku": "SKU1",
                 "fulfillment_channel": "AMAZON_EU",
                 "product_id": cls.product.id,
             }

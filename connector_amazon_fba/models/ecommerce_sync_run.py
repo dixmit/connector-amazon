@@ -5,7 +5,7 @@ from odoo import fields, models
 
 
 class AmazonSyncRun(models.Model):
-    _inherit = "amazon.sync.run"
+    _inherit = "ecommerce.sync.run"
 
     task = fields.Selection(
         selection_add=[

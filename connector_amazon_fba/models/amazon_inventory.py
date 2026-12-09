@@ -22,10 +22,10 @@ class AmazonInventoryLine(models.Model):
     _name = "amazon.inventory.line"
     _description = "Amazon FBA Inventory"
     _check_company_auto = True
-    _order = "state desc, sku"
+    _order = "state desc, sku, id"
 
     account_id = fields.Many2one(
-        "amazon.account", required=True, ondelete="cascade", index=True
+        "ecommerce.account", required=True, ondelete="cascade", index=True
     )
     marketplace_id = fields.Many2one("amazon.marketplace", required=True)
     company_id = fields.Many2one(related="account_id.company_id", store=True)
@@ -144,8 +144,8 @@ class AmazonInventoryLine(models.Model):
             )
         }
         listings = {
-            listing.seller_sku: listing.product_id
-            for listing in self.env["amazon.listing"].search(
+            listing.sku: listing.product_id
+            for listing in self.env["ecommerce.listing"].search(
                 [
                     ("account_id", "=", account.id),
                     ("marketplace_id", "=", marketplace.id),

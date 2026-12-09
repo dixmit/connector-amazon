@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Dixmit
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="amazon_account_view_form" model="ir.ui.view">
+        <field name="name">ecommerce.account.form.fba</field>
+        <field name="model">ecommerce.account</field>
+        <field name="inherit_id" ref="connector_amazon.amazon_account_view_form" />
+        <field name="arch" type="xml">
+            <button name="action_sync_marketplaces" position="after">
+                <button
+                    name="action_create_fba_warehouse"
+                    type="object"
+                    string="Create FBA Warehouse"
+                    invisible="channel != 'amazon' or fba_warehouse_id"
+                    groups="connector_ecommerce_base.res_groups_group_manager"
+                />
+            </button>
+            <button name="action_import_orders" position="after">
+                <button
+                    name="action_import_fba_returns"
+                    type="object"
+                    string="Import Returns"
+                    invisible="channel != 'amazon' or state != 'connected'"
+                />
+                <button
+                    name="action_import_fba_reimbursements"
+                    type="object"
+                    string="Import Reimbursements"
+                    invisible="channel != 'amazon' or state != 'connected'"
+                />
+                <button
+                    name="action_sync_fba_inventory"
+                    type="object"
+                    string="Sync Inventory"
+                    invisible="channel != 'amazon' or state != 'connected'"
+                />
+                <button
+                    name="action_track_fba_inbound"
+                    type="object"
+                    string="Track FBA Shipments"
+                    invisible="channel != 'amazon' or state != 'connected'"
+                />
+            </button>
+            <field name="orders_start_date" position="after">
+                <field
+                    name="fba_inventory_marketplace_id"
+                    invisible="channel != 'amazon'"
+                />
+            </field>
+            <field name="settlement_journal_id" position="before">
+                <field name="fba_warehouse_id" invisible="channel != 'amazon'" />
+                <field name="fba_location_id" invisible="channel != 'amazon'" />
+                <field name="fba_transit_location_id" invisible="channel != 'amazon'" />
+            </field>
+            <xpath
+                expr="//field[@name='shop_ids']/list/field[@name='pricelist_id']"
+                position="after"
+            >
+                <field
+                    name="fba_location_id"
+                    optional="hide"
+                    column_invisible="parent.channel != 'amazon'"
+                />
+            </xpath>
+        </field>
+    </record>
+    <record id="amazon_account_view_list" model="ir.ui.view">
+        <field name="name">ecommerce.account.list.fba</field>
+        <field name="model">ecommerce.account</field>
+        <field
+            name="inherit_id"
+            ref="connector_ecommerce_base.ecommerce_account_view_list"
+        />
+        <field name="arch" type="xml">
+            <field name="channel" position="after">
+                <field name="fba_warehouse_id" optional="show" />
+            </field>
+        </field>
+    </record>
+    <record id="amazon_shop_view_form" model="ir.ui.view">
+        <field name="name">ecommerce.shop.form.fba</field>
+        <field name="model">ecommerce.shop</field>
+        <field name="inherit_id" ref="connector_amazon.amazon_shop_view_form" />
+        <field name="arch" type="xml">
+            <field name="marketplace_id" position="after">
+                <field name="fba_location_id" invisible="channel != 'amazon'" />
+            </field>
+        </field>
+    </record>
+</odoo>

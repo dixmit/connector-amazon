@@ -13,7 +13,7 @@ class StockPicking(models.Model):
     )
 
     fba_account_id = fields.Many2one(
-        "amazon.account",
+        "ecommerce.account",
         string="Amazon FBA Account",
         compute="_compute_fba_account_id",
         help="Amazon account this transfer sends stock to (its destination is "
@@ -24,7 +24,7 @@ class StockPicking(models.Model):
     def _compute_fba_account_id(self):
         # sudo: only to know which account the destination belongs to
         accounts = (
-            self.env["amazon.account"]
+            self.env["ecommerce.account"]
             .sudo()
             .search([("fba_transit_location_id", "in", self.location_dest_id.ids)])
         )
@@ -42,7 +42,7 @@ class StockPicking(models.Model):
                     "of an Amazon account."
                 )
             )
-        marketplace = accounts.marketplace_ids.filtered("active")[:1].marketplace_id
+        marketplace = accounts.shop_ids.filtered("active")[:1].marketplace_id
         if not marketplace:
             raise UserError(self.env._("The account has no active marketplaces."))
         inbound = self.env["amazon.inbound.shipment"].create(

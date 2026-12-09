@@ -35,7 +35,7 @@ class TestInventory(AmazonCommon):
         env = cls.env
         cls.es = env.ref("connector_amazon.amazon_marketplace_es")
         cls.account.write({"state": "connected"})
-        env["amazon.account.marketplace"].create(
+        env["ecommerce.shop"].create(
             {"account_id": cls.account.id, "marketplace_id": cls.es.id}
         )
         cls.account.action_create_fba_warehouse()
@@ -45,11 +45,10 @@ class TestInventory(AmazonCommon):
         cls.p2 = make({"name": "P2", "default_code": "S2", "is_storable": True})
         cls.p3 = make({"name": "P3", "default_code": "S3", "is_storable": True})
         for product in (cls.p1, cls.p2):
-            env["amazon.listing"].create(
+            env["ecommerce.listing"].create(
                 {
-                    "account_id": cls.account.id,
-                    "marketplace_id": cls.es.id,
-                    "seller_sku": product.default_code,
+                    "shop_id": cls.account.shop_ids[:1].id,
+                    "sku": product.default_code,
                     "product_id": product.id,
                 }
             )
