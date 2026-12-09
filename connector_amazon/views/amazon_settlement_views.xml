@@ -41,7 +41,7 @@
                         string="Post Entry"
                         class="btn-primary"
                         invisible="state != 'imported'"
-                        groups="connector_amazon.res_groups_group_manager"
+                        groups="connector_ecommerce_base.res_groups_group_manager"
                     />
                     <button
                         name="action_refresh_reconciliation"
@@ -54,7 +54,7 @@
                         type="object"
                         string="Cancel Entry"
                         invisible="state != 'posted'"
-                        groups="connector_amazon.res_groups_group_manager"
+                        groups="connector_ecommerce_base.res_groups_group_manager"
                         confirm="The accounting entry of the settlement will be deleted."
                     />
                     <field name="state" widget="statusbar" />

@@ -40,7 +40,7 @@ class AmazonReportRequest(models.Model):
     _order = "id desc"
 
     account_id = fields.Many2one(
-        "amazon.account", required=True, ondelete="cascade", index=True
+        "ecommerce.account", required=True, ondelete="cascade", index=True
     )
     company_id = fields.Many2one(related="account_id.company_id", store=True)
     marketplace_id = fields.Many2one("amazon.marketplace", required=True)

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Dixmit
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="amazon_sync_log_view_form" model="ir.ui.view">
+        <field name="name">ecommerce.sync.log.form.amazon</field>
+        <field name="model">ecommerce.sync.log</field>
+        <field
+            name="inherit_id"
+            ref="connector_ecommerce_base.ecommerce_sync_log_view_form"
+        />
+        <field name="arch" type="xml">
+            <field name="run_id" position="after">
+                <field name="payload_id" invisible="not payload_id" />
+            </field>
+        </field>
+    </record>
+</odoo>

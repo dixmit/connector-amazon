@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Dixmit
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="amazon_listing_view_list" model="ir.ui.view">
+        <field name="name">ecommerce.listing.list.amazon</field>
+        <field name="model">ecommerce.listing</field>
+        <field
+            name="inherit_id"
+            ref="connector_ecommerce_base.ecommerce_listing_view_list"
+        />
+        <field name="arch" type="xml">
+            <field name="sku" position="after">
+                <field name="asin" readonly="1" optional="show" />
+            </field>
+        </field>
+    </record>
+    <record id="amazon_listing_view_form" model="ir.ui.view">
+        <field name="name">ecommerce.listing.form.amazon</field>
+        <field name="model">ecommerce.listing</field>
+        <field
+            name="inherit_id"
+            ref="connector_ecommerce_base.ecommerce_listing_view_form"
+        />
+        <field name="arch" type="xml">
+            <field name="sku" position="after">
+                <field name="asin" invisible="channel != 'amazon'" />
+            </field>
+            <field name="status" position="after">
+                <field name="fulfillment_channel" invisible="channel != 'amazon'" />
+                <field name="product_type" invisible="channel != 'amazon'" />
+            </field>
+        </field>
+    </record>
+    <record id="amazon_listing_view_search" model="ir.ui.view">
+        <field name="name">ecommerce.listing.search.amazon</field>
+        <field name="model">ecommerce.listing</field>
+        <field
+            name="inherit_id"
+            ref="connector_ecommerce_base.ecommerce_listing_view_search"
+        />
+        <field name="arch" type="xml">
+            <field name="sku" position="after">
+                <field name="asin" />
+            </field>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Dixmit
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="amazon_shop_view_form" model="ir.ui.view">
+        <field name="name">ecommerce.shop.form.amazon</field>
+        <field name="model">ecommerce.shop</field>
+        <field
+            name="inherit_id"
+            ref="connector_ecommerce_base.ecommerce_shop_view_form"
+        />
+        <field name="arch" type="xml">
+            <group name="channel_settings" position="inside">
+                <field
+                    name="marketplace_id"
+                    invisible="channel != 'amazon'"
+                    required="channel == 'amazon'"
+                />
+            </group>
+        </field>
+    </record>
+    <record id="amazon_shop_view_list" model="ir.ui.view">
+        <field name="name">ecommerce.shop.list.amazon</field>
+        <field name="model">ecommerce.shop</field>
+        <field
+            name="inherit_id"
+            ref="connector_ecommerce_base.ecommerce_shop_view_list"
+        />
+        <field name="arch" type="xml">
+            <field name="name" position="after">
+                <field name="marketplace_id" optional="show" />
+            </field>
+        </field>
+    </record>
+</odoo>

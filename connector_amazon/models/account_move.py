@@ -40,7 +40,7 @@ class AccountMove(models.Model):
     _inherit = "account.move"
 
     amazon_account_id = fields.Many2one(
-        "amazon.account", copy=False, readonly=True, index=True
+        "ecommerce.account", copy=False, readonly=True, index=True
     )
     amazon_payload_id = fields.Many2one("amazon.payload", copy=False, readonly=True)
 
@@ -68,8 +68,8 @@ class AccountMove(models.Model):
                 continue
             order = self.env["sale.order"].search(
                 [
-                    ("amazon_account_id", "=", account.id),
-                    ("amazon_order_id", "=", rows[0].get("order id")),
+                    ("ecommerce_account_id", "=", account.id),
+                    ("ecommerce_order_id", "=", rows[0].get("order id")),
                 ],
                 limit=1,
             )
@@ -107,7 +107,7 @@ class AccountMove(models.Model):
             "invoice_date": _parse_date(first.get("shipment date"))
             or order.date_order.date(),
             "invoice_origin": order.name,
-            "ref": order.amazon_order_id,
+            "ref": order.ecommerce_order_id,
             "amazon_account_id": account.id,
             "amazon_payload_id": payload.id,
             "invoice_line_ids": [
@@ -147,17 +147,17 @@ class AccountMove(models.Model):
         The amounts are the ones of Amazon; the taxes are the ones of the
         sale order (Odoo computed them with the fiscal position).
         """
-        account = order.amazon_account_id
+        account = order.ecommerce_account_id
         quantity = _amount(row, "quantity") or 1.0
         lines = []
         sale_line = order.order_line.filtered(
             lambda line: (
-                line.amazon_line_type == "item"
+                line.ecommerce_line_type == "item"
                 and line.product_id.default_code == row.get("sku")
             )
         )[:1]
         if not sale_line:
-            marketplace = order.amazon_marketplace_id
+            marketplace = order.ecommerce_shop_id.marketplace_id
             product = self.env["sale.order"]._amazon_get_product(
                 account, marketplace, row.get("sku")
             )
@@ -178,9 +178,9 @@ class AccountMove(models.Model):
                 "sale_line_ids": [(6, 0, sale_line.ids)],
             }
         )
-        shipping = self.env["sale.order"]._amazon_shipping_product(account)
+        shipping = self.env["sale.order"]._ecommerce_shipping_product(account)
         shipping_sale_line = order.order_line.filtered(
-            lambda line: line.amazon_line_type == "shipping"
+            lambda line: line.ecommerce_line_type == "shipping"
         )[:1]
         for column, label in (
             ("shipping", self.env._("Delivery charges")),

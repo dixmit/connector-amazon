@@ -14,30 +14,29 @@ class TestSecurity(AmazonCommon):
         cls.operator = new_test_user(
             cls.env,
             login="amazon_operator",
-            groups="connector_amazon.res_groups_group_user",
+            groups="connector_ecommerce_base.res_groups_group_user",
         )
         cls.manager = new_test_user(
             cls.env,
             login="amazon_manager",
-            groups="connector_amazon.res_groups_group_manager",
+            groups="connector_ecommerce_base.res_groups_group_manager",
         )
         cls.system = new_test_user(
             cls.env,
             login="amazon_system",
-            groups="base.group_system,connector_amazon.res_groups_group_manager",
+            groups="base.group_system,connector_ecommerce_base.res_groups_group_manager",
         )
         cls.payload, _created = cls.env["amazon.payload"]._store_payload(
             cls.account, "generic", {"buyer": "John"}, external_id="1"
         )
         marketplace = cls.env.ref("connector_amazon.amazon_marketplace_es")
-        cls.env["amazon.account.marketplace"].create(
+        cls.env["ecommerce.shop"].create(
             {"account_id": cls.account.id, "marketplace_id": marketplace.id}
         )
-        cls.listing = cls.env["amazon.listing"].create(
+        cls.listing = cls.env["ecommerce.listing"].create(
             {
-                "account_id": cls.account.id,
-                "marketplace_id": marketplace.id,
-                "seller_sku": "SEC-1",
+                "shop_id": cls.account.shop_ids[:1].id,
+                "sku": "SEC-1",
                 "name": "Security product",
             }
         )
@@ -113,17 +112,17 @@ class TestSecurity(AmazonCommon):
             self.account.with_user(self.operator).action_push_prices()
 
     def test_operators_only_read_runs_and_logs(self):
-        run = self.account._schedule_task("poll_reports")
+        run = self.account._schedule_task("amazon_poll_reports")
         run_operator = run.with_user(self.operator)
         run_operator.invalidate_recordset()
         self.assertTrue(run_operator.read(["state"]))
         with self.assertRaises(AccessError):
             run_operator.write({"state": "done"})
         with self.assertRaises(AccessError):
-            self.env["amazon.sync.run"].with_user(self.operator).create(
-                {"account_id": self.account.id, "task": "orders"}
+            self.env["ecommerce.sync.run"].with_user(self.operator).create(
+                {"account_id": self.account.id, "task": "amazon_orders"}
             )
         with self.assertRaises(AccessError):
-            self.env["amazon.sync.log"].with_user(self.operator).create(
+            self.env["ecommerce.sync.log"].with_user(self.operator).create(
                 {"account_id": self.account.id, "level": "error", "message": "x"}
             )

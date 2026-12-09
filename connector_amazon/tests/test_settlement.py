@@ -65,8 +65,18 @@ class TestSettlement(AmazonCommon):
     def setUpClass(cls):
         super().setUpClass()
         env = cls.env
-        env.ref("base.EUR").active = True
+        eur = env.ref("base.EUR")
+        eur.active = True
         company = cls.account.company_id
+        if company.currency_id != eur:
+            # The settlements are in EUR: the entries must not be converted, and
+            # the currency of a company with journal items cannot be changed.
+            company = env["res.company"].create(
+                {"name": "Amazon EUR", "currency_id": eur.id}
+            )
+            cls.account.company_id = company
+            env = env(context=dict(env.context, allowed_company_ids=company.ids))
+            cls.env = env
         cls.company = company
         accounts = env["account.account"]
 
@@ -197,7 +207,7 @@ class TestSettlement(AmazonCommon):
             ]
         )
         self.env["amazon.payload"].search([]).unlink()
-        result = self.account._do_settlements()
+        result = self.account._do_amazon_settlements()
         self.assertIn("1", result["message"])
         self.assertTrue(mocked.called)
         self.assertTrue(

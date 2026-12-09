@@ -120,7 +120,7 @@ class OrderCommon(AmazonCommon):
         env = cls.env
         cls.es = env.ref("connector_amazon.amazon_marketplace_es")
         cls.account.write({"state": "connected"})
-        env["amazon.account.marketplace"].create(
+        env["ecommerce.shop"].create(
             {"account_id": cls.account.id, "marketplace_id": cls.es.id}
         )
         company = cls.account.company_id
@@ -172,11 +172,10 @@ class OrderCommon(AmazonCommon):
                 "taxes_id": [(6, 0, cls.tax21.ids)],
             }
         )
-        cls.listing = env["amazon.listing"].create(
+        cls.listing = env["ecommerce.listing"].create(
             {
-                "account_id": cls.account.id,
-                "marketplace_id": cls.es.id,
-                "seller_sku": "SKU1",
+                "shop_id": cls.account.shop_ids[:1].id,
+                "sku": "SKU1",
                 "product_id": cls.product.id,
             }
         )
@@ -184,10 +183,10 @@ class OrderCommon(AmazonCommon):
     def _import(self, *pages):
         has_token = bool(self.account.sudo().access_token)
         self.http = self._patch_http([*([] if has_token else [TOKEN]), *pages])
-        return self.account._schedule_task("orders")
+        return self.account._schedule_task("amazon_orders")
 
     def _sale(self, order_id="111-1"):
-        return self.env["sale.order"].search([("amazon_order_id", "=", order_id)])
+        return self.env["sale.order"].search([("ecommerce_order_id", "=", order_id)])
 
 
 class TestOrder(OrderCommon):
@@ -358,23 +357,23 @@ class TestOrder(OrderCommon):
 
     def test_watermark_moves_when_complete(self):
         self._import(page())
-        line = self.account.marketplace_ids
+        line = self.account.shop_ids
         self.assertTrue(line.last_order_update)
 
     def test_throttle_keeps_orders_and_watermark(self):
         self._patch_http(
             [TOKEN, page(make_order(), next_token="T")] + [FakeResponse(429, {})] * 6
         )
-        run = self.account._schedule_task("orders")
+        run = self.account._schedule_task("amazon_orders")
         self.assertEqual(run.state, "done")
-        self.assertFalse(self.account.marketplace_ids.last_order_update)
+        self.assertFalse(self.account.shop_ids.last_order_update)
         self.assertTrue(self._sale())
 
     def test_operator_runs_the_import(self):
         operator = new_test_user(
             self.env,
             login="amazon_order_operator",
-            groups="connector_amazon.res_groups_group_user",
+            groups="connector_ecommerce_base.res_groups_group_user",
         )
         order = make_order(
             gross=12.10,
@@ -385,9 +384,9 @@ class TestOrder(OrderCommon):
         )
         self.http = self._patch_http([TOKEN, page(order)])
         account = self.account.with_user(operator)
-        run = account._schedule_task("orders")
+        run = account._schedule_task("amazon_orders")
         self.assertEqual(run.state, "done", run.message)
         self.assertEqual(self._sale().state, "sale")
-        self.assertTrue(account.marketplace_ids.last_order_update)
-        self.assertIn("shipping", self._sale().order_line.mapped("amazon_line_type"))
+        self.assertTrue(account.shop_ids.last_order_update)
+        self.assertIn("shipping", self._sale().order_line.mapped("ecommerce_line_type"))
         self.assertTrue(self.account.shipping_product_id)

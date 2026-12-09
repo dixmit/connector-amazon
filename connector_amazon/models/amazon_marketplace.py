@@ -9,7 +9,7 @@ REGIONS = [("eu", "Europe"), ("na", "North America"), ("fe", "Far East")]
 class AmazonMarketplace(models.Model):
     _name = "amazon.marketplace"
     _description = "Amazon Marketplace"
-    _order = "region, name"
+    _order = "region, name, id"
 
     name = fields.Char(required=True, translate=True)
     code = fields.Char(required=True, help="Country code used by Amazon (e.g. ES)")

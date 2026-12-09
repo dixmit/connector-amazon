@@ -31,23 +31,7 @@ class SaleOrder(models.Model):
 
     _inherit = "sale.order"
 
-    amazon_account_id = fields.Many2one(
-        "amazon.account", copy=False, index="btree_not_null", readonly=True
-    )
-    amazon_marketplace_id = fields.Many2one(
-        "amazon.marketplace", copy=False, readonly=True
-    )
-    amazon_order_id = fields.Char(
-        string="Amazon Order ID", copy=False, index="btree_not_null", readonly=True
-    )
-    amazon_status = fields.Char(copy=False, readonly=True)
-    amazon_last_update = fields.Datetime(copy=False, readonly=True)
     amazon_payload_id = fields.Many2one("amazon.payload", copy=False, readonly=True)
-
-    _amazon_order_uniq = models.Constraint(
-        "unique(amazon_account_id, amazon_order_id)",
-        "The Amazon order has already been imported.",
-    )
 
     # Import ---------------------------------------------------------------
     @api.model
@@ -56,17 +40,12 @@ class SaleOrder(models.Model):
         order = payload._get_json()
         amazon_order_id = order["orderId"]
         status = (order.get("fulfillment") or {}).get("fulfillmentStatus")
-        # sudo: Amazon orders are imported by the connector, whatever the sales
-        # rights of the user.
-        sale = self.sudo().search(
-            [
-                ("amazon_account_id", "=", payload.account_id.id),
-                ("amazon_order_id", "=", amazon_order_id),
-            ]
-        )
+        sale = self._ecommerce_find(payload.account_id, amazon_order_id)
         values = {
-            "amazon_status": status,
-            "amazon_last_update": parse_amazon_datetime(order.get("lastUpdatedTime")),
+            "ecommerce_status": status,
+            "ecommerce_last_update": parse_amazon_datetime(
+                order.get("lastUpdatedTime")
+            ),
             "amazon_payload_id": payload.id,
         }
         if sale:
@@ -80,61 +59,34 @@ class SaleOrder(models.Model):
 
     def _amazon_apply(self, order, status):
         self.ensure_one()
-        if status == "CANCELLED":
-            self._amazon_cancel()
-            return
-        if self.state in ("draft", "sent"):
-            self.action_confirm()
-        else:
+        if status != "CANCELLED" and self.state not in ("draft", "sent"):
             self._amazon_check_quantities(order)
-        if status == "SHIPPED":
-            self._amazon_deliver()
+        self._ecommerce_apply(
+            cancelled=status == "CANCELLED", delivered=status == "SHIPPED"
+        )
 
     @api.model
     def _amazon_create(self, payload, order, values):
         account = payload.account_id
         marketplace = payload.marketplace_id
-        company = account.company_id
-        contact, delivery = self.env["res.partner"]._amazon_get_partner(
-            account, marketplace, order
-        )
-        currency = marketplace.currency_id
-        pricelist = self.env["product.pricelist"].search(
-            [
-                ("currency_id", "=", currency.id),
-                ("company_id", "in", (False, company.id)),
-            ],
-            limit=1,
-        )
-        # Without a warehouse of the account, Odoo applies the default one
-        warehouse = account._get_order_warehouse()
-        sale = (
-            self.with_company(company)
-            .with_context(mail_create_nosubscribe=True)
-            .create(
-                {
-                    **values,
-                    **({"warehouse_id": warehouse.id} if warehouse else {}),
-                    "amazon_account_id": account.id,
-                    "amazon_marketplace_id": marketplace.id,
-                    "amazon_order_id": order["orderId"],
-                    "partner_id": contact.id,
-                    "partner_shipping_id": delivery.id,
-                    "company_id": company.id,
-                    "date_order": parse_amazon_datetime(order.get("createdTime")),
-                    "client_order_ref": order["orderId"],
-                    "origin": f"Amazon {order['orderId']}",
-                    "pricelist_id": pricelist.id or False,
-                    "user_id": account.user_id.id,
-                    "team_id": account.team_id.id,
-                    "order_line": [
-                        (0, 0, vals)
-                        for vals in self._amazon_line_values(
-                            account, marketplace, order
-                        )
-                    ],
-                }
-            )
+        shop = account.shop_ids.with_context(active_test=False).filtered(
+            lambda s: s.marketplace_id == marketplace
+        )[:1]
+        contact, delivery = self.env["res.partner"]._amazon_get_partner(shop, order)
+        pricelist = self._ecommerce_pricelist(shop, marketplace.currency_id)
+        sale = self._ecommerce_create(
+            shop,
+            {
+                **values,
+                "ecommerce_order_id": order["orderId"],
+                "partner_id": contact.id,
+                "partner_shipping_id": delivery.id,
+                "date_order": parse_amazon_datetime(order.get("createdTime")),
+                "client_order_ref": order["orderId"],
+                "origin": f"Amazon {order['orderId']}",
+                "pricelist_id": pricelist.id or False,
+            },
+            self._amazon_line_values(account, marketplace, order),
         )
         # Taxes are the ones Odoo computed (fiscal position and products): the
         # prices are converted to the base the taxes need and then compared.
@@ -144,11 +96,11 @@ class SaleOrder(models.Model):
 
     @api.model
     def _amazon_get_product(self, account, marketplace, sku):
-        listing = self.env["amazon.listing"].search(
+        listing = self.env["ecommerce.listing"].search(
             [
                 ("account_id", "=", account.id),
                 ("marketplace_id", "=", marketplace.id),
-                ("seller_sku", "=", sku),
+                ("sku", "=", sku),
             ],
             limit=1,
         )
@@ -161,24 +113,6 @@ class SaleOrder(models.Model):
                 )
             )
         return listing.product_id
-
-    @api.model
-    def _amazon_shipping_product(self, account):
-        if not account.shipping_product_id:
-            # sudo: technical product, created on demand
-            account.sudo().shipping_product_id = (
-                self.env["product.product"]
-                .sudo()
-                .with_company(account.company_id)
-                .create(
-                    {
-                        "name": self.env._("Amazon Delivery Charges"),
-                        "type": "service",
-                        "company_id": account.company_id.id,
-                    }
-                )
-            )
-        return account.shipping_product_id
 
     @api.model
     def _amazon_line_values(self, account, marketplace, order):
@@ -194,20 +128,20 @@ class SaleOrder(models.Model):
                     "product_id": product.id,
                     "name": product_data.get("title") or product.display_name,
                     "product_uom_qty": quantity,
-                    "amazon_item_id": item.get("orderItemId"),
-                    "amazon_line_type": "item",
+                    "ecommerce_item_id": item.get("orderItemId"),
+                    "ecommerce_line_type": "item",
                 }
             )
             if self._amazon_item_amounts(item, marketplace)["shipping"]["amount"]:
                 result.append(
                     {
-                        "product_id": self._amazon_shipping_product(account).id,
+                        "product_id": self._ecommerce_shipping_product(account).id,
                         "name": self.env._(
                             "Delivery charges for %s", product.display_name
                         ),
                         "product_uom_qty": 1,
-                        "amazon_item_id": item.get("orderItemId"),
-                        "amazon_line_type": "shipping",
+                        "ecommerce_item_id": item.get("orderItemId"),
+                        "ecommerce_line_type": "shipping",
                     }
                 )
         return result
@@ -279,10 +213,12 @@ class SaleOrder(models.Model):
         self.ensure_one()
         items = {i.get("orderItemId"): i for i in order.get("orderItems", [])}
         for line in self.order_line:
-            item = items.get(line.amazon_item_id)
+            item = items.get(line.ecommerce_item_id)
             if not item or not line.product_uom_qty:
                 continue
-            data = self._amazon_item_amounts(item, marketplace)[line.amazon_line_type]
+            data = self._amazon_item_amounts(item, marketplace)[
+                line.ecommerce_line_type
+            ]
             # ``gross``: the price includes the tax; otherwise a separate tax
             # is added to get the amount charged to the customer
             includes_tax = data["gross"] or bool(data["tax"])
@@ -345,50 +281,23 @@ class SaleOrder(models.Model):
             message = self.env._(
                 "Order %(order)s does not match Amazon: %(problems)s. Check the "
                 "taxes of the products and the fiscal positions.",
-                order=self.amazon_order_id,
+                order=self.ecommerce_order_id,
                 problems="; ".join(problems),
             )
-            self.amazon_account_id._log("warning", message, self)
-            self.message_post(body=message)
+            self._ecommerce_warn(message)
 
     def _amazon_check_quantities(self, order):
         ordered = sum(i.get("quantityOrdered", 0) for i in order.get("orderItems", []))
         in_odoo = sum(self.order_line.mapped("product_uom_qty"))
         if ordered != in_odoo:
-            self.amazon_account_id._log(
+            self.ecommerce_account_id._log(
                 "warning",
                 self.env._(
                     "Order %(order)s changed in Amazon (%(new)s units, %(old)s in "
                     "Odoo). Review it manually.",
-                    order=self.amazon_order_id,
+                    order=self.ecommerce_order_id,
                     new=ordered,
                     old=in_odoo,
                 ),
                 self,
             )
-
-    # Delivery and cancellation --------------------------------------------
-    def _amazon_deliver(self):
-        """The order was shipped according to Amazon.
-
-        Hook for the fulfillment modules: the stock is moved there (FBA) or
-        the delivery is left to the warehouse operators (FBM).
-        """
-        self.ensure_one()
-
-    def _amazon_cancel(self):
-        self.ensure_one()
-        if self.state == "cancel":
-            return
-        if any(p.state == "done" for p in self.picking_ids):
-            self.amazon_account_id._log(
-                "warning",
-                self.env._(
-                    "Order %s was cancelled in Amazon but its stock already left. "
-                    "Register the return.",
-                    self.amazon_order_id,
-                ),
-                self,
-            )
-            return
-        self.with_context(disable_cancel_warning=True)._action_cancel()

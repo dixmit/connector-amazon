@@ -57,7 +57,7 @@ class AmazonSettlement(models.Model):
 
     name = fields.Char(compute="_compute_name", store=True)
     account_id = fields.Many2one(
-        "amazon.account", required=True, ondelete="restrict", index=True
+        "ecommerce.account", required=True, ondelete="restrict", index=True
     )
     company_id = fields.Many2one(related="account_id.company_id", store=True)
     settlement_id = fields.Char(required=True, index=True, readonly=True)
@@ -157,12 +157,12 @@ class AmazonSettlement(models.Model):
         else:
             settlement = self.create(values)
         orders = {
-            o.amazon_order_id: o.id
+            o.ecommerce_order_id: o.id
             # sudo: link the lines with the orders, whatever the sales rights
             # of the user.
             for o in self.env["sale.order"]
             .sudo()
-            .search([("amazon_account_id", "=", account.id)])
+            .search([("ecommerce_account_id", "=", account.id)])
         }
         line_values = []
         for row in rows:

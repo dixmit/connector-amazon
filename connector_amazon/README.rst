@@ -44,23 +44,27 @@ Features:
   the deposit with the bank statement.
 - Invoices issued by Amazon in the name of the seller.
 
-The business logic is separated from how and when it runs: every task is
-a ``_do_<task>`` method of the account, launched through a single
-dispatch hook (``amazon.sync.run._dispatch``, and
+It is a channel of ``connector_ecommerce_base``: accounts, shops (one
+per marketplace), listings, runs and logs are the shared ``ecommerce.*``
+models, extended with the Amazon fields (the account has
+``channel = amazon``). The business logic is separated from how and when
+it runs: every task is a ``_do_amazon_<task>`` method of the account,
+launched through a single dispatch hook
+(``ecommerce.sync.run._dispatch``, and
 ``amazon.payload._dispatch_process`` for the received data), so another
 module can delegate them to queue jobs. The module does not depend on
 ``queue_job``, the OCA connector or the EDI framework.
 
 Extension points for the fulfillment modules:
 
-- ``amazon.account._get_order_search_params()``: extra filters of the
+- ``ecommerce.account._get_order_search_params()``: extra filters of the
   orders search (for example ``fulfilledBy``).
-- ``amazon.account._get_order_warehouse()``: warehouse of the imported
-  orders.
+- ``ecommerce.account._get_order_warehouse()``: warehouse of the
+  imported orders.
 - ``sale.order._amazon_deliver()``: called when Amazon reports the order
   as shipped.
-- ``amazon.account._scheduled_tasks()``: tasks run by the scheduled
-  cron.
+- ``ecommerce.account._cron_run_tasks("amazon", tasks)``: tasks run by
+  the crons.
 - ``amazon.payload._process_<payload_type>()`` and
   ``amazon.report.request._payload_type()``: processing of new reports.
 

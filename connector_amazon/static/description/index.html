@@ -390,22 +390,26 @@ is created.</li>
 the deposit with the bank statement.</li>
 <li>Invoices issued by Amazon in the name of the seller.</li>
 </ul>
-<p>The business logic is separated from how and when it runs: every task is
-a <tt class="docutils literal">_do_&lt;task&gt;</tt> method of the account, launched through a single
-dispatch hook (<tt class="docutils literal">amazon.sync.run._dispatch</tt>, and
+<p>It is a channel of <tt class="docutils literal">connector_ecommerce_base</tt>: accounts, shops (one
+per marketplace), listings, runs and logs are the shared <tt class="docutils literal">ecommerce.*</tt>
+models, extended with the Amazon fields (the account has
+<tt class="docutils literal">channel = amazon</tt>). The business logic is separated from how and when
+it runs: every task is a <tt class="docutils literal">_do_amazon_&lt;task&gt;</tt> method of the account,
+launched through a single dispatch hook
+(<tt class="docutils literal">ecommerce.sync.run._dispatch</tt>, and
 <tt class="docutils literal">amazon.payload._dispatch_process</tt> for the received data), so another
 module can delegate them to queue jobs. The module does not depend on
 <tt class="docutils literal">queue_job</tt>, the OCA connector or the EDI framework.</p>
 <p>Extension points for the fulfillment modules:</p>
 <ul class="simple">
-<li><tt class="docutils literal">amazon.account._get_order_search_params()</tt>: extra filters of the
+<li><tt class="docutils literal">ecommerce.account._get_order_search_params()</tt>: extra filters of the
 orders search (for example <tt class="docutils literal">fulfilledBy</tt>).</li>
-<li><tt class="docutils literal">amazon.account._get_order_warehouse()</tt>: warehouse of the imported
-orders.</li>
+<li><tt class="docutils literal">ecommerce.account._get_order_warehouse()</tt>: warehouse of the
+imported orders.</li>
 <li><tt class="docutils literal">sale.order._amazon_deliver()</tt>: called when Amazon reports the order
 as shipped.</li>
-<li><tt class="docutils literal">amazon.account._scheduled_tasks()</tt>: tasks run by the scheduled
-cron.</li>
+<li><tt class="docutils literal"><span class="pre">ecommerce.account._cron_run_tasks(&quot;amazon&quot;,</span> tasks)</tt>: tasks run by
+the crons.</li>
 <li><tt class="docutils literal"><span class="pre">amazon.payload._process_&lt;payload_type&gt;()</span></tt> and
 <tt class="docutils literal">amazon.report.request._payload_type()</tt>: processing of new reports.</li>
 </ul>

@@ -5,31 +5,8 @@
     <menuitem
         id="amazon_menu"
         name="Amazon"
-        web_icon="connector_amazon,static/description/icon.png"
-        sequence="80"
-        groups="connector_amazon.res_groups_group_user"
-    />
-    <menuitem
-        id="amazon_account_menu"
-        name="Accounts"
-        parent="amazon_menu"
-        action="amazon_account_action"
-        sequence="10"
-    />
-    <menuitem
-        id="amazon_listing_menu"
-        name="Listings"
-        parent="amazon_menu"
-        action="amazon_listing_action"
-        sequence="30"
-    />
-    <menuitem
-        id="amazon_sale_order_menu"
-        name="Orders"
-        parent="amazon_menu"
-        action="amazon_sale_order_action"
+        parent="connector_ecommerce_base.ecommerce_menu"
         sequence="20"
-        groups="sales_team.group_sale_salesman"
     />
     <menuitem
         id="amazon_logistics_menu"
@@ -49,20 +26,13 @@
         parent="amazon_finance_menu"
         action="amazon_settlement_action"
         sequence="10"
-        groups="connector_amazon.res_groups_group_manager"
+        groups="connector_ecommerce_base.res_groups_group_manager"
     />
     <menuitem
         id="amazon_monitoring_menu"
         name="Monitoring"
         parent="amazon_menu"
         sequence="90"
-    />
-    <menuitem
-        id="amazon_sync_run_menu"
-        name="Synchronizations"
-        parent="amazon_monitoring_menu"
-        action="amazon_sync_run_action"
-        sequence="10"
     />
     <menuitem
         id="amazon_report_request_menu"
@@ -79,18 +49,11 @@
         sequence="20"
     />
     <menuitem
-        id="amazon_sync_log_menu"
-        name="Error Log"
-        parent="amazon_monitoring_menu"
-        action="amazon_sync_log_action"
-        sequence="30"
-    />
-    <menuitem
         id="amazon_configuration_menu"
         name="Configuration"
         parent="amazon_menu"
         sequence="100"
-        groups="connector_amazon.res_groups_group_manager"
+        groups="connector_ecommerce_base.res_groups_group_manager"
     />
     <menuitem
         id="amazon_marketplace_menu"
@@ -98,13 +61,6 @@
         parent="amazon_configuration_menu"
         action="amazon_marketplace_action"
         sequence="10"
-    />
-    <menuitem
-        id="amazon_account_marketplace_menu"
-        name="Account Marketplaces"
-        parent="amazon_configuration_menu"
-        action="amazon_account_marketplace_action"
-        sequence="15"
     />
     <menuitem
         id="amazon_settlement_concept_menu"

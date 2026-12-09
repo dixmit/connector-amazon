@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Dixmit
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="amazon_account_view_form" model="ir.ui.view">
+        <field name="name">ecommerce.account.form.amazon</field>
+        <field name="model">ecommerce.account</field>
+        <field
+            name="inherit_id"
+            ref="connector_ecommerce_base.ecommerce_account_view_form"
+        />
+        <field name="arch" type="xml">
+            <button name="action_test_connection" position="after">
+                <button
+                    name="action_sync_marketplaces"
+                    type="object"
+                    string="Sync Marketplaces"
+                    invisible="channel != 'amazon' or state != 'connected'"
+                />
+                <button
+                    name="action_import_listings"
+                    type="object"
+                    string="Import Listings"
+                    invisible="channel != 'amazon' or state != 'connected'"
+                />
+                <button
+                    name="action_poll_reports"
+                    type="object"
+                    string="Check Reports"
+                    invisible="channel != 'amazon' or state != 'connected'"
+                />
+                <button
+                    name="action_import_orders"
+                    type="object"
+                    string="Import Orders"
+                    invisible="channel != 'amazon' or state != 'connected'"
+                />
+                <button
+                    name="action_sync_settlements"
+                    type="object"
+                    string="Sync Settlements"
+                    invisible="channel != 'amazon' or state != 'connected'"
+                />
+                <button
+                    name="action_sync_invoices"
+                    type="object"
+                    string="Sync Invoices"
+                    invisible="channel != 'amazon' or state != 'connected' or not amazon_invoices"
+                />
+                <button
+                    name="action_push_prices"
+                    type="object"
+                    string="Update Prices"
+                    invisible="channel != 'amazon' or state != 'connected'"
+                    groups="connector_ecommerce_base.res_groups_group_manager"
+                />
+            </button>
+            <group name="channel_settings" position="inside">
+                <field
+                    name="region"
+                    invisible="channel != 'amazon'"
+                    required="channel == 'amazon'"
+                />
+                <field name="seller_id" invisible="channel != 'amazon'" />
+                <field name="orders_start_date" invisible="channel != 'amazon'" />
+                <field name="amazon_invoices" invisible="channel != 'amazon'" />
+                <field name="settlement_journal_id" invisible="channel != 'amazon'" />
+                <field name="settlement_account_id" invisible="channel != 'amazon'" />
+                <field
+                    name="invoice_journal_id"
+                    invisible="channel != 'amazon'"
+                    required="channel == 'amazon' and amazon_invoices"
+                />
+            </group>
+            <page name="runs" position="before">
+                <page
+                    string="Credentials"
+                    name="amazon_credentials"
+                    groups="base.group_system"
+                    invisible="channel != 'amazon'"
+                >
+                    <group>
+                        <field name="lwa_client_id" />
+                        <field name="lwa_client_secret" password="True" />
+                        <field name="lwa_refresh_token" password="True" />
+                    </group>
+                </page>
+            </page>
+            <xpath
+                expr="//field[@name='shop_ids']/list/field[@name='name']"
+                position="before"
+            >
+                <field
+                    name="marketplace_id"
+                    column_invisible="parent.channel != 'amazon'"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>

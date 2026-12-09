@@ -28,9 +28,10 @@ class AmazonCommon(TransactionCase):
     def setUpClass(cls):
         super().setUpClass()
         cls.env = cls.env(context=dict(cls.env.context, tracking_disable=True))
-        cls.account = cls.env["amazon.account"].create(
+        cls.account = cls.env["ecommerce.account"].create(
             {
                 "name": "Test Seller",
+                "channel": "amazon",
                 "region": "eu",
                 "lwa_client_id": "client",
                 "lwa_client_secret": "secret",

@@ -21,7 +21,7 @@ class TestListing(AmazonCommon):
     def setUpClass(cls):
         super().setUpClass()
         cls.es = cls.env.ref("connector_amazon.amazon_marketplace_es")
-        cls.env["amazon.account.marketplace"].create(
+        cls.env["ecommerce.shop"].create(
             {"account_id": cls.account.id, "marketplace_id": cls.es.id}
         )
         cls.account.write({"state": "connected", "seller_id": "SELLER"})
@@ -46,28 +46,28 @@ class TestListing(AmazonCommon):
             ]
         )
         account = account or self.account
-        account._schedule_task("listings")
-        return account._schedule_task("poll_reports")
+        account._schedule_task("amazon_listings")
+        return account._schedule_task("amazon_poll_reports")
 
     def test_import_and_mapping(self):
         run = self._import()
         self.assertEqual(run.state, "done", run.message)
         listings = self.account.listing_ids
         self.assertEqual(len(listings), 3)
-        sku1 = listings.filtered(lambda r: r.seller_sku == "SKU1")
+        sku1 = listings.filtered(lambda r: r.sku == "SKU1")
         self.assertEqual(sku1.product_id, self.product)
         self.assertEqual(sku1.price, 10.5)
         self.assertEqual(sku1.ean, "8400000000017")
-        sku3 = listings.filtered(lambda r: r.seller_sku == "SKU3")
+        sku3 = listings.filtered(lambda r: r.sku == "SKU3")
         self.assertEqual(sku3.product_id, self.by_ean)
-        sku2 = listings.filtered(lambda r: r.seller_sku == "SKU2")
+        sku2 = listings.filtered(lambda r: r.sku == "SKU2")
         self.assertEqual(sku2.state, "unmapped")
 
     def test_operator_imports_listings(self):
         operator = new_test_user(
             self.env,
             login="amazon_listing_operator",
-            groups="connector_amazon.res_groups_group_user",
+            groups="connector_ecommerce_base.res_groups_group_user",
         )
         run = self._import(account=self.account.with_user(operator))
         self.assertEqual(run.state, "done", run.message)
@@ -78,12 +78,12 @@ class TestListing(AmazonCommon):
         self.env["amazon.payload"].search([]).unlink()
         self._import(REPORT.replace("Gadget\tSKU2", "Gadget\tSKU9"))
         listings = (
-            self.env["amazon.listing"]
+            self.env["ecommerce.listing"]
             .with_context(active_test=False)
             .search([("account_id", "=", self.account.id)])
         )
         self.assertEqual(len(listings), 4)
-        self.assertFalse(listings.filtered(lambda r: r.seller_sku == "SKU2").active)
+        self.assertFalse(listings.filtered(lambda r: r.sku == "SKU2").active)
 
     def test_create_products_for_unmapped(self):
         self._import()
@@ -100,17 +100,16 @@ class TestListing(AmazonCommon):
                 FakeResponse(200, {"processingStatus": "CANCELLED"}),
             ]
         )
-        self.account._schedule_task("listings")
-        self.account._schedule_task("poll_reports")
+        self.account._schedule_task("amazon_listings")
+        self.account._schedule_task("amazon_poll_reports")
         request = self.env["amazon.report.request"].search([])
         self.assertEqual(request.state, "cancelled")
 
     def test_push_price(self):
-        listing = self.env["amazon.listing"].create(
+        listing = self.env["ecommerce.listing"].create(
             {
-                "account_id": self.account.id,
-                "marketplace_id": self.es.id,
-                "seller_sku": "SKU1",
+                "shop_id": self.account.shop_ids[:1].id,
+                "sku": "SKU1",
                 "price": 10.0,
                 "product_id": self.product.id,
                 "push_price": True,
@@ -123,7 +122,7 @@ class TestListing(AmazonCommon):
                 FakeResponse(200, {"status": "ACCEPTED"}),
             ]
         )
-        run = self.account._schedule_task("push_prices")
+        run = self.account._schedule_task("amazon_push_prices")
         self.assertEqual(run.state, "done", run.message)
         self.assertEqual(listing.price, 12.0)
         body = http.call_args_list[-1].kwargs["json"]
@@ -136,4 +135,4 @@ class TestListing(AmazonCommon):
         )
         # nothing to push the second time
         self._patch_http([])
-        self.assertEqual(listing._get_listings_to_push(), self.env["amazon.listing"])
+        self.assertEqual(listing._get_listings_to_push(), self.env["ecommerce.listing"])

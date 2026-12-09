@@ -12,7 +12,7 @@ from odoo.exceptions import UserError
 
 _logger = logging.getLogger(__name__)
 
-MANAGER_GROUP = "connector_amazon.res_groups_group_manager"
+MANAGER_GROUP = "connector_ecommerce_base.res_groups_group_manager"
 
 
 class AmazonPayload(models.Model):
@@ -31,7 +31,7 @@ class AmazonPayload(models.Model):
     _order = "id desc"
 
     account_id = fields.Many2one(
-        "amazon.account", required=True, ondelete="cascade", index=True
+        "ecommerce.account", required=True, ondelete="cascade", index=True
     )
     company_id = fields.Many2one(
         related="account_id.company_id", store=True, index=True
@@ -67,7 +67,7 @@ class AmazonPayload(models.Model):
     date_received = fields.Datetime(default=fields.Datetime.now, readonly=True)
     date_processed = fields.Datetime(readonly=True)
     error_message = fields.Text(readonly=True)
-    log_ids = fields.One2many("amazon.sync.log", "payload_id")
+    log_ids = fields.One2many("ecommerce.sync.log", "payload_id")
 
     _payload_uniq = models.Constraint(
         "unique(account_id, payload_type, checksum)",
@@ -134,7 +134,7 @@ class AmazonPayload(models.Model):
 
     def _process_listings_report(self):
         self.ensure_one()
-        self.env["amazon.listing"]._import_report(self)
+        self.env["ecommerce.listing"]._import_report(self)
 
     def _process_order(self):
         self.ensure_one()
@@ -173,7 +173,7 @@ class AmazonPayload(models.Model):
             _logger.warning("Amazon payload %s failed: %s", self.id, error)
             # sudo: the state is only written by the processing itself
             self.sudo().write({"state": "error", "error_message": str(error)})
-            self.env["amazon.sync.log"].sudo().create(
+            self.env["ecommerce.sync.log"].sudo().create(
                 {
                     "payload_id": self.id,
                     "level": "error",

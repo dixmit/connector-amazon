@@ -167,5 +167,5 @@ class TestInvoice(OrderCommon):
 
     def test_task_without_amazon_invoices_does_nothing(self):
         self.account.amazon_invoices = False
-        run = self.account._schedule_task("invoices")
+        run = self.account._schedule_task("amazon_invoices")
         self.assertEqual(run.state, "done")

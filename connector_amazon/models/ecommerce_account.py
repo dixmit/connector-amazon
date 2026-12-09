@@ -4,8 +4,8 @@
 import logging
 from datetime import timedelta
 
-from odoo import api, fields, models
-from odoo.exceptions import AccessError, UserError
+from odoo import fields, models
+from odoo.exceptions import UserError
 
 from .amazon_client import AmazonError, AmazonThrottleError, SPAPIClient
 from .amazon_marketplace import REGIONS
@@ -16,49 +16,26 @@ _logger = logging.getLogger(__name__)
 CREDENTIALS_GROUP = "base.group_system"
 
 
-class AmazonAccount(models.Model):
+class EcommerceAccount(models.Model):
     """Amazon seller account.
 
-    Business logic lives in ``_do_<task>`` methods (the *what*). They are
-    never called directly by buttons or crons: ``_schedule_task`` creates an
-    ``amazon.sync.run`` which calls ``_dispatch`` (the *how/when*). A later
-    module using queue_job only has to override ``amazon.sync.run._dispatch``.
+    Business logic lives in ``_do_amazon_<task>`` methods (the *what*), run
+    through ``_schedule_task`` and ``ecommerce.sync.run._dispatch`` (the
+    *how/when*).
     """
 
-    _name = "amazon.account"
-    _description = "Amazon Seller Account"
-    _check_company_auto = True
-    _order = "name"
+    _inherit = "ecommerce.account"
 
-    name = fields.Char(required=True)
-    active = fields.Boolean(default=True)
-    company_id = fields.Many2one(
-        "res.company", required=True, default=lambda self: self.env.company, index=True
+    channel = fields.Selection(
+        selection_add=[("amazon", "Amazon")], ondelete={"amazon": "cascade"}
     )
-    region = fields.Selection(REGIONS, required=True, default="eu")
-    state = fields.Selection(
-        [
-            ("draft", "Not verified"),
-            ("connected", "Connected"),
-            ("auth_error", "Authentication error"),
-        ],
-        default="draft",
-        readonly=True,
-        copy=False,
-    )
-    auth_error_message = fields.Text(readonly=True, copy=False)
+    region = fields.Selection(REGIONS)
     # Credentials: only visible and editable for the connector managers
     lwa_client_id = fields.Char(string="Client ID", groups=CREDENTIALS_GROUP)
     lwa_client_secret = fields.Char(string="Client Secret", groups=CREDENTIALS_GROUP)
     lwa_refresh_token = fields.Char(string="Refresh Token", groups=CREDENTIALS_GROUP)
     access_token = fields.Char(groups=CREDENTIALS_GROUP, copy=False)
     token_expiry = fields.Datetime(groups=CREDENTIALS_GROUP, copy=False)
-    marketplace_ids = fields.One2many(
-        "amazon.account.marketplace",
-        "account_id",
-        string="Marketplaces",
-        context={"active_test": False},
-    )
     seller_id = fields.Char(
         help="Merchant Token of the seller (Seller Central > Settings > Account "
         "Info). Needed by the Listings Items API."
@@ -90,17 +67,6 @@ class AmazonAccount(models.Model):
         "apart from the ones of Odoo: the invoices keep the number of Amazon.",
     )
     last_invoices_sync = fields.Datetime(readonly=True)
-    user_id = fields.Many2one("res.users", help="Salesperson of the orders.")
-    team_id = fields.Many2one(
-        "crm.team", check_company=True, help="Team of the orders."
-    )
-    shipping_product_id = fields.Many2one(
-        "product.product",
-        check_company=True,
-        domain="[('type', '=', 'service')]",
-        help="Product of the delivery charges of the orders. A service "
-        "product is created when it is needed if empty.",
-    )
     amazon_invoices = fields.Boolean(
         string="Amazon Issues the Invoices",
         help="Check it when Amazon issues the sales invoices in the name of "
@@ -109,13 +75,11 @@ class AmazonAccount(models.Model):
         "not issue a second invoice for the same sale. Orders are never "
         "invoiced from Odoo.",
     )
-    listing_ids = fields.One2many("amazon.listing", "account_id")
-    run_ids = fields.One2many("amazon.sync.run", "account_id")
 
     # ------------------------------------------------------------------
     # Client
     # ------------------------------------------------------------------
-    def _get_client(self):
+    def _get_client_amazon(self):
         self.ensure_one()
         # sudo: the credentials are restricted to managers, but every user of
         # the connector can run the synchronizations.
@@ -135,16 +99,13 @@ class AmazonAccount(models.Model):
         )
 
     def _set_auth_error(self, message):
-        # sudo: write the state; users cannot write the account
-        self.sudo().write(
-            {
-                "state": "auth_error",
-                "auth_error_message": message,
-                "access_token": False,
-            }
-        )
+        res = super()._set_auth_error(message)
+        if self.channel == "amazon":
+            # sudo: write the state; users cannot write the account
+            self.sudo().access_token = False
+        return res
 
-    def action_test_connection(self):
+    def _test_connection_amazon(self):
         self.ensure_one()
         try:
             self._get_client().get_access_token(force=True)
@@ -152,95 +113,16 @@ class AmazonAccount(models.Model):
             # Not raised: raising would roll back the error state we store
             self._set_auth_error(str(error))
             return self._notify(str(error), "danger")
-        self.sudo().write({"state": "connected", "auth_error_message": False})
+        self._set_connected()
         return self._notify(self.env._("Connection successful."), "success")
-
-    def _notify(self, message, notification_type):
-        return {
-            "type": "ir.actions.client",
-            "tag": "display_notification",
-            "params": {
-                "title": self.env._("Amazon"),
-                "message": message,
-                "type": notification_type,
-                "sticky": notification_type == "danger",
-            },
-        }
-
-    # ------------------------------------------------------------------
-    # Execution layer: what is done (_do_*) vs how/when (_schedule_task)
-    # ------------------------------------------------------------------
-    @api.model
-    def _scheduled_tasks(self):
-        """Tasks launched by the cron for every connected account.
-
-        Each phase extends the list.
-        """
-        return ["poll_reports", "orders"]
-
-    def _schedule_task(self, task, **kwargs):
-        """Create a run for ``task`` and hand it over to the execution layer."""
-        self.ensure_one()
-        # sudo only to create the record: the run is executed with the rights of
-        # the user. Operators cannot create runs by hand.
-        run = self.env["amazon.sync.run"].browse(
-            self.env["amazon.sync.run"]
-            .sudo()
-            .create({"account_id": self.id, "task": task, "arguments": kwargs or False})
-            .id
-        )
-        run._dispatch()
-        return run
-
-    def _call_task(self, task, **kwargs):
-        self.ensure_one()
-        method = getattr(self, f"_do_{task}", None)
-        if method is None:
-            raise UserError(self.env._("Unknown synchronization task: %s", task))
-        return method(**kwargs)
-
-    def _action_run_task(self, task, **kwargs):
-        """Run a task from a button and show its result."""
-        self.ensure_one()
-        run = self._schedule_task(task, **kwargs)
-        return run._action_open()
-
-    def _log(self, level, message, record=None):
-        """Register a log line in the run being executed (if any)."""
-        self.ensure_one()
-        # sudo: the logs are written by the connector; operators only read them
-        return (
-            self.env["amazon.sync.log"]
-            .sudo()
-            .create(
-                {
-                    "run_id": self.env.context.get("amazon_run_id"),
-                    "account_id": self.id,
-                    "level": level,
-                    "message": message,
-                    "res_model": record._name if record else False,
-                    "res_id": record.id if record else False,
-                }
-            )
-        )
-
-    @api.model
-    def _cron_run_tasks(self, tasks):
-        for account in self.search([("state", "=", "connected")]):
-            for task in tasks:
-                account.with_company(account.company_id)._schedule_task(task)
-
-    @api.model
-    def _cron_run_scheduled_tasks(self):
-        self._cron_run_tasks(self._scheduled_tasks())
 
     # ------------------------------------------------------------------
     # Marketplaces
     # ------------------------------------------------------------------
     def action_sync_marketplaces(self):
-        return self._action_run_task("marketplaces")
+        return self._action_run_task("amazon_marketplaces")
 
-    def _do_marketplaces(self):
+    def _do_amazon_marketplaces(self):
         """Activate the marketplaces in which the seller participates."""
         self.ensure_one()
         data = self._get_client().request(
@@ -254,7 +136,7 @@ class AmazonAccount(models.Model):
         marketplaces = self.env["amazon.marketplace"].search(
             [("amazon_id", "in", list(participating))]
         )
-        existing = self.marketplace_ids.with_context(active_test=False)
+        existing = self.shop_ids.with_context(active_test=False)
         created = 0
         for marketplace in marketplaces:
             line = existing.filtered(
@@ -263,7 +145,7 @@ class AmazonAccount(models.Model):
             if line:
                 line.active = True
             else:
-                self.env["amazon.account.marketplace"].create(
+                self.env["ecommerce.shop"].create(
                     {"account_id": self.id, "marketplace_id": marketplace.id}
                 )
                 created += 1
@@ -283,7 +165,7 @@ class AmazonAccount(models.Model):
         """Request a report for every active marketplace of the account."""
         self.ensure_one()
         requests = self.env["amazon.report.request"]
-        for line in self.marketplace_ids.filtered("active"):
+        for line in self.shop_ids.filtered("active"):
             # sudo: the report types are fixed by the code. Operators run the
             # synchronizations but cannot request arbitrary reports.
             request = requests.sudo().create(
@@ -298,19 +180,18 @@ class AmazonAccount(models.Model):
         return requests
 
     def action_import_listings(self):
-        return self._action_run_task("listings")
+        return self._action_run_task("amazon_listings")
 
     def action_poll_reports(self):
-        return self._action_run_task("poll_reports")
+        return self._action_run_task("amazon_poll_reports")
 
     def action_push_prices(self):
-        if not self.env.user.has_group("connector_amazon.res_groups_group_manager"):
-            raise AccessError(
-                self.env._("Only Amazon administrators can update the prices.")
-            )
-        return self._action_run_task("push_prices")
+        self._check_manager(
+            self.env._("Only Amazon administrators can update the prices.")
+        )
+        return self._action_run_task("amazon_push_prices")
 
-    def _do_listings(self):
+    def _do_amazon_listings(self):
         self.ensure_one()
         requests = self._request_report("GET_MERCHANT_LISTINGS_ALL_DATA")
         if not requests:
@@ -322,7 +203,7 @@ class AmazonAccount(models.Model):
             )
         }
 
-    def _do_poll_reports(self):
+    def _do_amazon_poll_reports(self):
         self.ensure_one()
         pending = self.env["amazon.report.request"].search(
             [
@@ -340,16 +221,16 @@ class AmazonAccount(models.Model):
             )
         }
 
-    def _do_push_prices(self):
+    def _do_amazon_push_prices(self):
         self.ensure_one()
-        listings = self.env["amazon.listing"].search(
+        listings = self.env["ecommerce.listing"].search(
             [("account_id", "=", self.id), ("push_price", "=", True)]
         )
         done = listings.action_push_prices() if listings else 0
         return {"message": self.env._("%s prices updated.", done)}
 
     def action_import_orders(self):
-        return self._action_run_task("orders")
+        return self._action_run_task("amazon_orders")
 
     def _get_order_search_params(self):
         """Extra parameters of the orders search (hook for the fulfillment modules)."""
@@ -361,7 +242,7 @@ class AmazonAccount(models.Model):
         self.ensure_one()
         return self.env["stock.warehouse"]
 
-    def _do_orders(self):
+    def _do_amazon_orders(self):
         """Store every new or changed order as a payload and process it.
 
         Extra filters (for example the fulfillment channel) are added by
@@ -374,7 +255,7 @@ class AmazonAccount(models.Model):
         now = fields.Datetime.now()
         until = now - timedelta(minutes=3)  # Amazon requires >= 2 minutes
         new_payloads = self.env["amazon.payload"]
-        for line in self.marketplace_ids.filtered("active"):
+        for line in self.shop_ids.filtered("active"):
             since = (
                 line.last_order_update
                 or self.orders_start_date
@@ -434,7 +315,7 @@ class AmazonAccount(models.Model):
     def _request_report_since(self, report_type, since):
         self.ensure_one()
         requests = self.env["amazon.report.request"]
-        for line in self.marketplace_ids.filtered("active"):
+        for line in self.shop_ids.filtered("active"):
             # sudo: the report types are fixed by the code. Operators run the
             # synchronizations but cannot request arbitrary reports.
             request = requests.sudo().create(
@@ -454,9 +335,9 @@ class AmazonAccount(models.Model):
     # Settlements
     # ------------------------------------------------------------------
     def action_sync_settlements(self):
-        return self._action_run_task("settlements")
+        return self._action_run_task("amazon_settlements")
 
-    def _do_settlements(self):
+    def _do_amazon_settlements(self):
         """Download the new settlement reports.
 
         Settlement reports are generated by Amazon (they cannot be requested),
@@ -493,9 +374,9 @@ class AmazonAccount(models.Model):
     # Invoices issued by Amazon in the name of the seller
     # ------------------------------------------------------------------
     def action_sync_invoices(self):
-        return self._action_run_task("invoices")
+        return self._action_run_task("amazon_invoices")
 
-    def _do_invoices(self):
+    def _do_amazon_invoices(self):
         self.ensure_one()
         if not self.amazon_invoices:
             return {"message": self.env._("Amazon does not issue the invoices.")}
