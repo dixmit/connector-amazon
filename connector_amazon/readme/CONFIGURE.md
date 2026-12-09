@@ -5,7 +5,7 @@
    needs the PII roles that apply to your case (*Tax Invoicing*, *Tax
    Remittance* or *Direct-to-Consumer Shipping*). Orders API v2026-01-01 does
    not need a Restricted Data Token. Without these roles the orders are
-   imported with the generic customer of the marketplace.
+   imported with the generic customer of the marketplace or not
 2. Go to *Amazon > Accounts* (connector administrators only), create an
    account and choose the company and the region. The Client ID, Client
    Secret and Refresh Token are only visible and editable for the system
