@@ -11,6 +11,13 @@
                 <field name="name" />
                 <field name="channel" optional="hide" />
                 <field name="partner_id" />
+                <field name="listing_count" />
+                <button
+                    name="action_view_listings"
+                    type="object"
+                    string="Listings"
+                    icon="fa-list"
+                />
                 <field name="active" widget="boolean_toggle" />
             </list>
         </field>
@@ -21,6 +28,21 @@
         <field name="arch" type="xml">
             <form>
                 <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button
+                            name="action_view_listings"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="fa-list"
+                            invisible="listing_count == 0"
+                        >
+                            <field
+                                name="listing_count"
+                                widget="statinfo"
+                                string="Listings"
+                            />
+                        </button>
+                    </div>
                     <group name="main">
                         <group name="general">
                             <field name="account_id" />

@@ -56,11 +56,31 @@ class EcommerceAccount(models.Model):
         "ecommerce.shop", "account_id", string="Shops", context={"active_test": False}
     )
     listing_ids = fields.One2many("ecommerce.listing", "account_id")
+    listing_count = fields.Integer(compute="_compute_listing_count")
     run_ids = fields.One2many("ecommerce.sync.run", "account_id")
 
     # ------------------------------------------------------------------
     # Connection
     # ------------------------------------------------------------------
+
+    def _compute_listing_count(self):
+        counts = {
+            record.id: count
+            for record, count in self.env["ecommerce.listing"]._read_group(
+                [("account_id", "in", self.ids)], ["account_id"], ["__count"]
+            )
+        }
+        for account in self:
+            account.listing_count = counts.get(account.id, 0)
+
+    def action_view_listings(self):
+        self.ensure_one()
+        action = self.env["ir.actions.act_window"]._for_xml_id(
+            "connector_ecommerce_base.ecommerce_listing_action"
+        )
+        action["domain"] = [("account_id", "=", self.id)]
+        return action
+
     def _get_client(self):
         return self._channel_call("get_client")
 

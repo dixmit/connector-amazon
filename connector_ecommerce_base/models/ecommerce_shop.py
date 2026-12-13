@@ -47,8 +47,28 @@ class EcommerceShop(models.Model):
         readonly=True, help="Orders updated up to this date have been imported."
     )
     listing_ids = fields.One2many("ecommerce.listing", "shop_id")
+    listing_count = fields.Integer(compute="_compute_listing_count")
 
     @api.depends("account_id.name")
+    def _compute_listing_count(self):
+        counts = {
+            record.id: count
+            for record, count in self.env["ecommerce.listing"]._read_group(
+                [("shop_id", "in", self.ids)], ["shop_id"], ["__count"]
+            )
+        }
+        for shop in self:
+            shop.listing_count = counts.get(shop.id, 0)
+
+    def action_view_listings(self):
+        self.ensure_one()
+        action = self.env["ir.actions.act_window"]._for_xml_id(
+            "connector_ecommerce_base.ecommerce_listing_action"
+        )
+        action["domain"] = [("shop_id", "=", self.id)]
+        action["context"] = {"default_shop_id": self.id}
+        return action
+
     def _compute_name(self):
         for shop in self:
             shop.name = shop.name or shop.account_id.name

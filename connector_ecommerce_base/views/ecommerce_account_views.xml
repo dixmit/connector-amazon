@@ -18,6 +18,21 @@
                     <field name="state" widget="statusbar" />
                 </header>
                 <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button
+                            name="action_view_listings"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="fa-list"
+                            invisible="listing_count == 0"
+                        >
+                            <field
+                                name="listing_count"
+                                widget="statinfo"
+                                string="Listings"
+                            />
+                        </button>
+                    </div>
                     <widget
                         name="web_ribbon"
                         title="Archived"
@@ -57,6 +72,13 @@
                                     <field name="name" />
                                     <field name="partner_id" />
                                     <field name="pricelist_id" optional="show" />
+                                    <field name="listing_count" />
+                                    <button
+                                        name="action_view_listings"
+                                        type="object"
+                                        string="Listings"
+                                        icon="fa-list"
+                                    />
                                     <field name="active" widget="boolean_toggle" />
                                 </list>
                             </field>
